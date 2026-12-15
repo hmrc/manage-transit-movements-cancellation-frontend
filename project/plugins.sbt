@@ -18,4 +18,4 @@ addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2")
 
 addSbtPlugin("uk.gov.hmrc" % "sbt-sass-compiler" % "0.13.0")
 
-addSbtPlugin("org.scalaxb" % "sbt-scalaxb" % "1.12.5" exclude("org.scala-lang.modules", "scala-xml_2.12"))
+addSbtPlugin("org.scalaxb" % "sbt-scalaxb" % "1.12.5" exclude ("org.scala-lang.modules", "scala-xml_2.12"))
