@@ -29,18 +29,21 @@ class NotFoundViewSpec extends ViewBehaviours {
 
   val contactUrl = "https://www.gov.uk/new-computerised-transit-system"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "If you typed the web address, check it is correct.")
-  behave like pageWithContent("p", "If you pasted the web address, check you copied the entire address.")
+  behave.like(pageWithContent("p", "If you typed the web address, check it is correct."))
+  behave.like(pageWithContent("p", "If you pasted the web address, check you copied the entire address."))
 
-  behave like pageWithLink(
-    "contact",
-    "Contact the New Computerised Transit System (NCTS) helpdesk if you need to speak to someone about your transit movements (opens in a new tab)",
-    contactUrl
+  behave.like(
+    pageWithLink(
+      "contact",
+      "Contact the New Computerised Transit System (NCTS) helpdesk if you need to speak to someone about your transit movements (opens in a new tab)",
+      contactUrl
+    )
   )
+
 }

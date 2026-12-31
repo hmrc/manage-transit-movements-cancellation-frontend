@@ -35,4 +35,5 @@ class UnauthorisedControllerSpec extends SpecBase {
       status(result) mustEqual OK
     }
   }
+
 }

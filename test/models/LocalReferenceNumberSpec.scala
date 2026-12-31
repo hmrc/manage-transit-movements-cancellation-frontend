@@ -38,27 +38,21 @@ class LocalReferenceNumberSpec extends AnyFreeSpec with Generators with Matchers
       bind.value mustEqual departureId
     }
 
-    "must not bind from url when LRN is too long" in {
+    "must not bind from url when LRN is too long" in
+      forAll(stringsLongerThan(LocalReferenceNumber.maxLength)) { string =>
+        val pathBindable = implicitly[PathBindable[LocalReferenceNumber]]
 
-      forAll(stringsLongerThan(LocalReferenceNumber.maxLength)) {
-        string =>
-          val pathBindable = implicitly[PathBindable[LocalReferenceNumber]]
-
-          val bind: Either[String, LocalReferenceNumber] = pathBindable.bind("localReferenceNumber", string)
-          bind.left.value mustEqual "Invalid Local Reference Number"
+        val bind: Either[String, LocalReferenceNumber] = pathBindable.bind("localReferenceNumber", string)
+        bind.left.value mustEqual "Invalid Local Reference Number"
       }
-    }
 
-    "must not bind from url when LRN has invalid chars" in {
+    "must not bind from url when LRN has invalid chars" in
+      forAll(Gen.oneOf(Seq("!", "\"", "£", "%", "^", "&", ">", "<", "*", "(", ")"))) { string =>
+        val pathBindable = implicitly[PathBindable[LocalReferenceNumber]]
 
-      forAll(Gen.oneOf(Seq("!", "\"", "£", "%", "^", "&", ">", "<", "*", "(", ")"))) {
-        string =>
-          val pathBindable = implicitly[PathBindable[LocalReferenceNumber]]
-
-          val bind: Either[String, LocalReferenceNumber] = pathBindable.bind("localReferenceNumber", string)
-          bind.left.value mustEqual "Invalid Local Reference Number"
+        val bind: Either[String, LocalReferenceNumber] = pathBindable.bind("localReferenceNumber", string)
+        bind.left.value mustEqual "Invalid Local Reference Number"
       }
-    }
 
     "unbind to path value" in {
       val pathBindable = implicitly[PathBindable[LocalReferenceNumber]]
@@ -68,19 +62,13 @@ class LocalReferenceNumberSpec extends AnyFreeSpec with Generators with Matchers
       bindValue mustEqual "AB123"
     }
 
-    "must serialise" in {
-      forAll(arbitrary[LocalReferenceNumber]) {
-        lrn =>
-          Json.toJson(lrn) mustEqual JsString(lrn.toString)
-      }
-    }
+    "must serialise" in
+      forAll(arbitrary[LocalReferenceNumber])(lrn => Json.toJson(lrn) mustEqual JsString(lrn.toString))
 
-    "must treat .apply and .toString as dual" in {
-
-      forAll(arbitrary[LocalReferenceNumber]) {
-        lrn =>
-          new LocalReferenceNumber(lrn.toString).value mustEqual lrn.toString
+    "must treat .apply and .toString as dual" in
+      forAll(arbitrary[LocalReferenceNumber]) { lrn =>
+        new LocalReferenceNumber(lrn.toString).value mustEqual lrn.toString
       }
-    }
   }
+
 }

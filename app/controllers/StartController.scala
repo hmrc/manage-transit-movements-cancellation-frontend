@@ -29,23 +29,24 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class StartController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  sessionRepository: SessionRepository,
-  val controllerComponents: MessagesControllerComponents,
-  dateTimeService: DateTimeService
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    sessionRepository: SessionRepository,
+    val controllerComponents: MessagesControllerComponents,
+    dateTimeService: DateTimeService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def start(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] = actions.getData(departureId).async {
-    implicit request =>
-      sessionRepository.set(
-        request.userAnswers.getOrElse(
-          UserAnswers(departureId, request.eoriNumber, lrn, Json.obj(), dateTimeService.currentInstant)
+  def start(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] =
+    actions.getData(departureId).async { implicit request =>
+      sessionRepository
+        .set(
+          request.userAnswers.getOrElse(
+            UserAnswers(departureId, request.eoriNumber, lrn, Json.obj(), dateTimeService.currentInstant)
+          )
         )
-      ) map (
-        _ => Redirect(routes.ConfirmCancellationController.onPageLoad(departureId, lrn))
-      )
-  }
+        .map(_ => Redirect(routes.ConfirmCancellationController.onPageLoad(departureId, lrn)))
+    }
+
 }

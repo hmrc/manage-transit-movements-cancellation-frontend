@@ -27,25 +27,30 @@ class CancellationSubmissionConfirmationViewSpec extends PanelViewBehaviours wit
 
   override val prefix: String = "cancellationSubmissionConfirmation"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithPanel(
-    body = s"for Local Reference Number (LRN) $lrn"
+  behave.like(
+    pageWithPanel(
+      body = s"for Local Reference Number (LRN) $lrn"
+    )
   )
 
-  behave like pageWithFeedback()
+  behave.like(pageWithFeedback())
 
-  behave like pageWithContent("h2", "What happens next")
+  behave.like(pageWithContent("h2", "What happens next"))
 
-  behave like pageWithContent("p", "The office of departure will respond to your request within a few minutes.")
+  behave.like(pageWithContent("p", "The office of departure will respond to your request within a few minutes."))
 
-  behave like pageWithLink(
-    "manage-transit-movements",
-    "Check the status of departure declarations",
-    frontendAppConfig.manageTransitMovementsViewDeparturesUrl
+  behave.like(
+    pageWithLink(
+      "manage-transit-movements",
+      "Check the status of departure declarations",
+      frontendAppConfig.manageTransitMovementsViewDeparturesUrl
+    )
   )
+
 }

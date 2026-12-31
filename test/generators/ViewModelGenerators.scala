@@ -90,4 +90,5 @@ trait ViewModelGenerators {
       text <- nonEmptyString
     } yield Html(text)
   }
+
 }

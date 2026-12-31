@@ -32,7 +32,6 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockServerHandl
 
   private lazy val connector: DepartureMovementConnector = app.injector.instanceOf[DepartureMovementConnector]
 
-
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
@@ -42,7 +41,8 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockServerHandl
 
     "getMessageMetaData" - {
 
-      val responseJson: JsValue = Json.parse("""
+      val responseJson: JsValue = Json.parse(
+        """
           |{
           |  "_links": {
           |    "self": {
@@ -85,7 +85,8 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockServerHandl
           |    }
           |  ]
           |}
-          |""".stripMargin)
+          |""".stripMargin
+      )
 
       val expectedResult = DepartureMessages(
         List(
@@ -103,30 +104,29 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockServerHandl
           )
         )
       )
-      
-        "must return Messages" in {
-              server.stubFor(
-                get(urlEqualTo(s"/movements/departures/$departureId/messages"))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.3.0+json"))
-                  .willReturn(okJson(responseJson.toString()))
-              )
 
-              connector.getMessageMetaData(departureId).futureValue mustEqual expectedResult
-        }
-      
+      "must return Messages" in {
+        server.stubFor(
+          get(urlEqualTo(s"/movements/departures/$departureId/messages"))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.3.0+json"))
+            .willReturn(okJson(responseJson.toString()))
+        )
+
+        connector.getMessageMetaData(departureId).futureValue mustEqual expectedResult
+      }
 
     }
 
     "getMessage" - {
       val messageId = "messageId"
       val url       = s"/movements/departures/$departureId/messages/$messageId/body"
-      
-        "must return message" - {
-          "when IE015" in {
-            import models.IE015.*
-            
-                val xml: Node =
-                  <ncts:CC015C xmlns:ncts="http://ncts.dgtaxud.ec">
+
+      "must return message" - {
+        "when IE015" in {
+          import models.IE015.*
+
+          val xml: Node =
+            <ncts:CC015C xmlns:ncts="http://ncts.dgtaxud.ec">
                     <messageSender>message sender</messageSender>
                     <messageRecipient>NTA.GB</messageRecipient>
                     <preparationDateAndTime>2022-01-22T07:43:36</preparationDateAndTime>
@@ -154,38 +154,38 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockServerHandl
                     </Consignment>
                   </ncts:CC015C>
 
-                val expectedResult = IE015(
-                  transitOperation = TransitOperation(
-                    lrn = "HnVr"
-                  ),
-                  customsOfficeOfDeparture = CustomsOfficeOfDeparture(
-                    referenceNumber = "GB000060"
-                  ),
-                  holderOfTheTransitProcedure = HolderOfTheTransitProcedure(
-                    identificationNumber = Some("idNumber"),
-                    tirHolderIdentificationNumber = None,
-                    name = None,
-                    address = None,
-                    contactPerson = None
-                  )
-                )
+          val expectedResult = IE015(
+            transitOperation = TransitOperation(
+              lrn = "HnVr"
+            ),
+            customsOfficeOfDeparture = CustomsOfficeOfDeparture(
+              referenceNumber = "GB000060"
+            ),
+            holderOfTheTransitProcedure = HolderOfTheTransitProcedure(
+              identificationNumber = Some("idNumber"),
+              tirHolderIdentificationNumber = None,
+              name = None,
+              address = None,
+              contactPerson = None
+            )
+          )
 
-                server.stubFor(
-                  get(urlEqualTo(url))
-                    .withHeader("Accept", equalTo("application/vnd.hmrc.3.0+xml"))
-                    .willReturn(ok(xml.toString()))
-                )
+          server.stubFor(
+            get(urlEqualTo(url))
+              .withHeader("Accept", equalTo("application/vnd.hmrc.3.0+xml"))
+              .willReturn(ok(xml.toString()))
+          )
 
-                val result = connector.getMessage[IE015](departureId, messageId).futureValue
+          val result = connector.getMessage[IE015](departureId, messageId).futureValue
 
-                result mustEqual expectedResult
-          }
+          result mustEqual expectedResult
+        }
 
-          "when IE028" in {
-            import models.IE028.*
-            
-                val xml: Node =
-                  <ncts:CC028C xmlns:ncts="http://ncts.dgtaxud.ec">
+        "when IE028" in {
+          import models.IE028.*
+
+          val xml: Node =
+            <ncts:CC028C xmlns:ncts="http://ncts.dgtaxud.ec">
                     <messageSender>message sender</messageSender>
                     <messageRecipient>NTA.GB</messageRecipient>
                     <preparationDateAndTime>2022-12-25T07:36:28</preparationDateAndTime>
@@ -204,23 +204,23 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockServerHandl
                     </HolderOfTheTransitProcedure>
                   </ncts:CC028C>
 
-                val expectedResult = IE028(
-                  transitOperation = TransitOperation(
-                    mrn = "3817-MRNAllocated2"
-                  )
-                )
+          val expectedResult = IE028(
+            transitOperation = TransitOperation(
+              mrn = "3817-MRNAllocated2"
+            )
+          )
 
-                server.stubFor(
-                  get(urlEqualTo(url))
-                    .withHeader("Accept", equalTo("application/vnd.hmrc.3.0+xml"))
-                    .willReturn(ok(xml.toString()))
-                )
+          server.stubFor(
+            get(urlEqualTo(url))
+              .withHeader("Accept", equalTo("application/vnd.hmrc.3.0+xml"))
+              .willReturn(ok(xml.toString()))
+          )
 
-                val result = connector.getMessage[IE028](departureId, messageId).futureValue
+          val result = connector.getMessage[IE028](departureId, messageId).futureValue
 
-                result mustEqual expectedResult
-          }
+          result mustEqual expectedResult
         }
+      }
     }
 
     "submit" - {
@@ -231,20 +231,21 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockServerHandl
           <messageSender>token</messageSender>
         </ncts:CC014C>
       }
-      
-        "must return OK for successful response" in {
-              server.stubFor(
-                post(urlEqualTo(url))
-                  .withRequestBody(equalTo(body.toString()))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.3.0+json"))
-                  .withHeader("Content-Type", equalTo("application/xml"))
-                  .willReturn(ok())
-              )
 
-              val result = connector.submit(body, DepartureId(departureId)).futureValue
+      "must return OK for successful response" in {
+        server.stubFor(
+          post(urlEqualTo(url))
+            .withRequestBody(equalTo(body.toString()))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.3.0+json"))
+            .withHeader("Content-Type", equalTo("application/xml"))
+            .willReturn(ok())
+        )
 
-              result.status mustEqual OK
-        }
+        val result = connector.submit(body, DepartureId(departureId)).futureValue
+
+        result.status mustEqual OK
+      }
     }
   }
+
 }

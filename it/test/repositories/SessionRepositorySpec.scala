@@ -31,13 +31,33 @@ class SessionRepositorySpec extends ItSpecBase with DefaultPlayMongoRepositorySu
   private val config: FrontendAppConfig        = app.injector.instanceOf[FrontendAppConfig]
   private val dateTimeService: DateTimeService = app.injector.instanceOf[DateTimeService]
 
-  implicit private val sensitiveFormats: SensitiveFormats = app.injector.instanceOf[SensitiveFormats]
+  private implicit val sensitiveFormats: SensitiveFormats = app.injector.instanceOf[SensitiveFormats]
 
   override protected val repository: SessionRepository = new SessionRepository(mongoComponent, config, dateTimeService)
 
-  private lazy val userAnswers1 = UserAnswers("AB123", EoriNumber("EoriNumber1"), LocalReferenceNumber("AB123"), Json.obj(), dateTimeService.currentInstant)
-  private lazy val userAnswers2 = UserAnswers("CD123", EoriNumber("EoriNumber2"), LocalReferenceNumber("AB123"), Json.obj(), dateTimeService.currentInstant)
-  private lazy val userAnswers3 = UserAnswers("EF123", EoriNumber("EoriNumber3"), LocalReferenceNumber("AB123"), Json.obj(), dateTimeService.currentInstant)
+  private lazy val userAnswers1 = UserAnswers(
+    "AB123",
+    EoriNumber("EoriNumber1"),
+    LocalReferenceNumber("AB123"),
+    Json.obj(),
+    dateTimeService.currentInstant
+  )
+
+  private lazy val userAnswers2 = UserAnswers(
+    "CD123",
+    EoriNumber("EoriNumber2"),
+    LocalReferenceNumber("AB123"),
+    Json.obj(),
+    dateTimeService.currentInstant
+  )
+
+  private lazy val userAnswers3 = UserAnswers(
+    "EF123",
+    EoriNumber("EoriNumber3"),
+    LocalReferenceNumber("AB123"),
+    Json.obj(),
+    dateTimeService.currentInstant
+  )
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -99,7 +119,7 @@ class SessionRepositorySpec extends ItSpecBase with DefaultPlayMongoRepositorySu
         firstGet.id mustEqual secondGet.id
         firstGet.eoriNumber mustEqual secondGet.eoriNumber
         firstGet.data mustNot equal(secondGet.data)
-        firstGet.lastUpdated `isBefore` secondGet.lastUpdated mustEqual true
+        firstGet.lastUpdated.`isBefore`(secondGet.lastUpdated) mustEqual true
       }
     }
 
@@ -115,4 +135,5 @@ class SessionRepositorySpec extends ItSpecBase with DefaultPlayMongoRepositorySu
       }
     }
   }
+
 }

@@ -26,39 +26,35 @@ class GroupEnrolmentResponseSpec extends SpecBase with ScalaCheckPropertyChecks 
 
   "Enrolment" - {
     "must deserilaise" - {
-      "when json contains a service" in {
-        forAll(nonEmptyString) {
-          value =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "service" : "$value"
-                 |}
-                 |""".stripMargin)
+      "when json contains a service" in
+        forAll(nonEmptyString) { value =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "service" : "$value"
+                                   |}
+                                   |""".stripMargin)
 
-            val result = json.validate[Enrolment]
+          val result = json.validate[Enrolment]
 
-            val expectedResult = Enrolment(value)
+          val expectedResult = Enrolment(value)
 
-            result.get.mustEqual(expectedResult)
+          result.get.mustEqual(expectedResult)
         }
-      }
     }
 
     "must fail to deserialise" - {
-      "when json is in unexpected shape" in {
-        forAll(nonEmptyString, nonEmptyString) {
-          (key, value) =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "$key" : "$value"
-                 |}
-                 |""".stripMargin)
+      "when json is in unexpected shape" in
+        forAll(nonEmptyString, nonEmptyString) { (key, value) =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "$key" : "$value"
+                                   |}
+                                   |""".stripMargin)
 
-            val result = json.validate[Enrolment]
+          val result = json.validate[Enrolment]
 
-            result.mustBe(a[JsError])
+          result.mustBe(a[JsError])
         }
-      }
     }
   }
 
@@ -66,17 +62,17 @@ class GroupEnrolmentResponseSpec extends SpecBase with ScalaCheckPropertyChecks 
     "must deserilaise" - {
       "when json contains list of services" in {
         val json = Json.parse(s"""
-             |{
-             |  "enrolments" : [
-             |    {
-             |      "service" : "foo"
-             |    },
-             |    {
-             |      "service" : "bar"
-             |    }
-             |  ]
-             |}
-             |""".stripMargin)
+                                 |{
+                                 |  "enrolments" : [
+                                 |    {
+                                 |      "service" : "foo"
+                                 |    },
+                                 |    {
+                                 |      "service" : "bar"
+                                 |    }
+                                 |  ]
+                                 |}
+                                 |""".stripMargin)
 
         val result = json.validate[Enrolments]
 
@@ -92,58 +88,53 @@ class GroupEnrolmentResponseSpec extends SpecBase with ScalaCheckPropertyChecks 
     }
 
     "must fail to deserialise" - {
-      "when json is in unexpected shape" in {
-        forAll(nonEmptyString, nonEmptyString) {
-          (key, value) =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "$key" : "$value"
-                 |}
-                 |""".stripMargin)
+      "when json is in unexpected shape" in
+        forAll(nonEmptyString, nonEmptyString) { (key, value) =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "$key" : "$value"
+                                   |}
+                                   |""".stripMargin)
 
-            val result = json.validate[Enrolments]
+          val result = json.validate[Enrolments]
 
-            result.mustBe(a[JsError])
+          result.mustBe(a[JsError])
         }
-      }
     }
   }
 
   "BadRequest" - {
     "must deserilaise" - {
-      "when json contains a code" in {
-        forAll(nonEmptyString) {
-          value =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "code" : "$value"
-                 |}
-                 |""".stripMargin)
+      "when json contains a code" in
+        forAll(nonEmptyString) { value =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "code" : "$value"
+                                   |}
+                                   |""".stripMargin)
 
-            val result = json.validate[BadRequest]
+          val result = json.validate[BadRequest]
 
-            val expectedResult = BadRequest(value)
+          val expectedResult = BadRequest(value)
 
-            result.get.mustEqual(expectedResult)
+          result.get.mustEqual(expectedResult)
         }
-      }
     }
 
     "must fail to deserialise" - {
-      "when json is in unexpected shape" in {
-        forAll(nonEmptyString, nonEmptyString) {
-          (key, value) =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "$key" : "$value"
-                 |}
-                 |""".stripMargin)
+      "when json is in unexpected shape" in
+        forAll(nonEmptyString, nonEmptyString) { (key, value) =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "$key" : "$value"
+                                   |}
+                                   |""".stripMargin)
 
-            val result = json.validate[BadRequest]
+          val result = json.validate[BadRequest]
 
-            result.mustBe(a[JsError])
+          result.mustBe(a[JsError])
         }
-      }
     }
   }
+
 }

@@ -51,34 +51,33 @@ class CannotSendCancellationRequestControllerSpec extends SpecBase with ScalaChe
       .overrides(bind[ReferenceDataService].toInstance(mockReferenceDataService))
 
   "CannotSendUnloadingRemarksController" - {
-    "return OK and the correct view for a GET" in {
-      forAll(arbitrary[IE015]) {
-        ie015 =>
-          beforeEach()
+    "return OK and the correct view for a GET" in
+      forAll(arbitrary[IE015]) { ie015 =>
+        beforeEach()
 
-          dataRetrievalWithData(emptyUserAnswers)
+        dataRetrievalWithData(emptyUserAnswers)
 
-          val customsOfficeRefNumber = ie015.customsOfficeOfDeparture.referenceNumber
+        val customsOfficeRefNumber = ie015.customsOfficeOfDeparture.referenceNumber
 
-          val viewModel = CannotSendCancellationRequestViewModel(customsOffice)
+        val viewModel = CannotSendCancellationRequestViewModel(customsOffice)
 
-          when(mockDepartureMessageService.getIE015(any())(any(), any())).thenReturn(Future.successful(Some(ie015)))
-          when(mockReferenceDataService.getCustomsOfficeByCode(any())(any(), any())).thenReturn(Future.successful(customsOffice))
+        when(mockDepartureMessageService.getIE015(any())(any(), any())).thenReturn(Future.successful(Some(ie015)))
+        when(mockReferenceDataService.getCustomsOfficeByCode(any())(any(), any()))
+          .thenReturn(Future.successful(customsOffice))
 
-          val request = FakeRequest(GET, routes.CannotSendCancellationRequestController.onPageLoad(departureId, lrn).url)
+        val request = FakeRequest(GET, routes.CannotSendCancellationRequestController.onPageLoad(departureId, lrn).url)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          val view = app.injector.instanceOf[CannotSendCancellationRequestView]
+        val view = app.injector.instanceOf[CannotSendCancellationRequestView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(lrn, departureId, viewModel)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(lrn, departureId, viewModel)(request, messages).toString
 
-          verify(mockReferenceDataService).getCustomsOfficeByCode(eqTo(customsOfficeRefNumber))(any(), any())
+        verify(mockReferenceDataService).getCustomsOfficeByCode(eqTo(customsOfficeRefNumber))(any(), any())
       }
-    }
 
     "return technical difficulties when no IE015 found" in {
       dataRetrievalWithData(emptyUserAnswers)
@@ -93,4 +92,5 @@ class CannotSendCancellationRequestControllerSpec extends SpecBase with ScalaChe
       redirectLocation(result).value mustEqual routes.ErrorController.technicalDifficulties().url
     }
   }
+
 }

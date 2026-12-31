@@ -24,8 +24,7 @@ import uk.gov.hmrc.crypto.{Decrypter, Encrypter}
 class SensitiveFormats(encryptionEnabled: Boolean)(implicit crypto: Encrypter & Decrypter) {
 
   val jsObjectReads: Reads[JsObject] =
-    JsonEncryption.sensitiveDecrypter(SensitiveString.apply).map(_.decrypt) orElse
-      implicitly[Reads[JsObject]]
+    JsonEncryption.sensitiveDecrypter(SensitiveString.apply).map(_.decrypt).orElse(implicitly[Reads[JsObject]])
 
   val jsObjectWrites: Writes[JsObject] =
     if (encryptionEnabled) {
@@ -33,6 +32,7 @@ class SensitiveFormats(encryptionEnabled: Boolean)(implicit crypto: Encrypter & 
     } else {
       SensitiveFormats.nonSensitiveJsObjectWrites
     }
+
 }
 
 object SensitiveFormats {

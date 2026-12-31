@@ -25,14 +25,13 @@ import views.html.DeclarationNotFoundView
 import javax.inject.Inject
 
 class DeclarationNotFoundController @Inject() (
-  val controllerComponents: MessagesControllerComponents,
-  view: DeclarationNotFoundView,
-  appConfig: FrontendAppConfig
+    val controllerComponents: MessagesControllerComponents,
+    view: DeclarationNotFoundView,
+    appConfig: FrontendAppConfig
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = Action {
-    implicit request =>
-      NotFound(view(appConfig.manageTransitMovementsViewDeparturesUrl))
-  }
+  def onPageLoad(): Action[AnyContent] =
+    Action(implicit request => NotFound(view(appConfig.manageTransitMovementsViewDeparturesUrl)))
+
 }

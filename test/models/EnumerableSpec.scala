@@ -33,11 +33,11 @@ object EnumerableSpec {
     implicit val fooEnumerable: Enumerable[Foo] =
       Enumerable(
         values.toSeq
-          .map(
-            v => v.toString -> v
-          )*
+          .map(v => v.toString -> v)*
       )
+
   }
+
 }
 
 class EnumerableSpec extends SpecBase with EitherValues with OptionValues with Enumerable.Implicits {
@@ -50,15 +50,16 @@ class EnumerableSpec extends SpecBase with EitherValues with OptionValues with E
       implicitly[Reads[Foo]]
     }
 
-    Foo.values.foreach {
-      value =>
-        s"must bind correctly for: $value" in {
-          Json.fromJson[Foo](JsString(value.toString)).asEither.value mustEqual value
-        }
+    Foo.values.foreach { value =>
+      s"must bind correctly for: $value" in {
+        Json.fromJson[Foo](JsString(value.toString)).asEither.value mustEqual value
+      }
     }
 
     "must fail to bind for invalid values" in {
-      Json.fromJson[Foo](JsString("invalid")).asEither.left.value must contain(JsPath -> Seq(JsonValidationError("error.invalid")))
+      Json.fromJson[Foo](JsString("invalid")).asEither.left.value must contain(
+        JsPath -> Seq(JsonValidationError("error.invalid"))
+      )
     }
   }
 
@@ -68,11 +69,10 @@ class EnumerableSpec extends SpecBase with EitherValues with OptionValues with E
       implicitly[Writes[Foo]]
     }
 
-    Foo.values.foreach {
-      value =>
-        s"must write $value" in {
-          Json.toJson(value) mustEqual JsString(value.toString)
-        }
+    Foo.values.foreach { value =>
+      s"must write $value" in {
+        Json.toJson(value) mustEqual JsString(value.toString)
+      }
     }
   }
 
@@ -82,4 +82,5 @@ class EnumerableSpec extends SpecBase with EitherValues with OptionValues with E
       implicitly[Format[Foo]]
     }
   }
+
 }

@@ -26,8 +26,10 @@ import views.html.ConfirmCancellationView
 
 class ConfirmCancellationControllerSpec extends SpecBase {
 
-  private lazy val confirmCancellationRoute: String = routes.ConfirmCancellationController.onPageLoad(departureId, lrn).url
-  private val form: Form[Boolean]                   = new ConfirmCancellationFormProvider()()
+  private lazy val confirmCancellationRoute: String =
+    routes.ConfirmCancellationController.onPageLoad(departureId, lrn).url
+
+  private val form: Form[Boolean] = new ConfirmCancellationFormProvider()()
 
   "ConfirmCancellation Controller" - {
 
@@ -43,7 +45,9 @@ class ConfirmCancellationControllerSpec extends SpecBase {
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual routes.CannotSendCancellationRequestController.onPageLoad(departureId, lrn).url
+      redirectLocation(result).value mustEqual routes.CannotSendCancellationRequestController
+        .onPageLoad(departureId, lrn)
+        .url
     }
 
     "must return OK and the correct view for a GET" in {
@@ -113,7 +117,9 @@ class ConfirmCancellationControllerSpec extends SpecBase {
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual "http://localhost:9485/manage-transit-movements/view-departure-declarations"
+      redirectLocation(
+        result
+      ).value mustEqual "http://localhost:9485/manage-transit-movements/view-departure-declarations"
     }
 
     "must return a Bad Request and errors when invalid data is submitted" in {
@@ -160,4 +166,5 @@ class ConfirmCancellationControllerSpec extends SpecBase {
     }
 
   }
+
 }

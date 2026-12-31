@@ -24,14 +24,12 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import javax.inject.Inject
 
 class KeepAliveController @Inject() (
-  identify: IdentifierAction,
-  val controllerComponents: MessagesControllerComponents
+    identify: IdentifierAction,
+    val controllerComponents: MessagesControllerComponents
 ) extends FrontendBaseController
     with I18nSupport {
 
   def keepAlive: Action[AnyContent] =
-    identify {
-      _ =>
-        NoContent
-    }
+    identify(_ => NoContent)
+
 }

@@ -26,44 +26,37 @@ import views.html.{NotFoundView, TechnicalDifficultiesView}
 import javax.inject.Inject
 
 class ErrorController @Inject() (
-  val controllerComponents: MessagesControllerComponents,
-  errorTemplate: ErrorTemplate,
-  notFoundView: NotFoundView,
-  technicalDifficultiesView: TechnicalDifficultiesView,
-  appConfig: FrontendAppConfig
+    val controllerComponents: MessagesControllerComponents,
+    errorTemplate: ErrorTemplate,
+    notFoundView: NotFoundView,
+    technicalDifficultiesView: TechnicalDifficultiesView,
+    appConfig: FrontendAppConfig
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def badRequest: Action[AnyContent] = Action {
-    implicit request =>
-      BadRequest(
-        errorTemplate(
-          title = "global.error.badRequest400.title",
-          header = "global.error.badRequest400.heading",
-          message = "global.error.badRequest400.message"
-        )
+  def badRequest: Action[AnyContent] = Action { implicit request =>
+    BadRequest(
+      errorTemplate(
+        title = "global.error.badRequest400.title",
+        header = "global.error.badRequest400.heading",
+        message = "global.error.badRequest400.message"
       )
+    )
   }
 
-  def notFound: Action[AnyContent] = Action {
-    implicit request =>
-      NotFound(notFoundView())
-  }
+  def notFound: Action[AnyContent] = Action(implicit request => NotFound(notFoundView()))
 
-  def technicalDifficulties: Action[AnyContent] = Action {
-    implicit request =>
-      InternalServerError(technicalDifficultiesView(appConfig.contactHost))
-  }
+  def technicalDifficulties: Action[AnyContent] =
+    Action(implicit request => InternalServerError(technicalDifficultiesView(appConfig.contactHost)))
 
-  def internalServerError: Action[AnyContent] = Action {
-    implicit request =>
-      InternalServerError(
-        errorTemplate(
-          title = "global.error.InternalServerError500.title",
-          header = "global.error.InternalServerError500.heading",
-          message = "global.error.InternalServerError500.message"
-        )
+  def internalServerError: Action[AnyContent] = Action { implicit request =>
+    InternalServerError(
+      errorTemplate(
+        title = "global.error.InternalServerError500.title",
+        header = "global.error.InternalServerError500.heading",
+        message = "global.error.InternalServerError500.message"
       )
+    )
   }
 
 }

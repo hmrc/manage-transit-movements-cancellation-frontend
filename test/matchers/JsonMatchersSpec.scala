@@ -86,4 +86,5 @@ class JsonMatchersSpec extends SpecBase with Matchers with JsonMatchers with Opt
       ex.message.value mustEqual """{"foo":1} did not match for key(s) foo"""
     }
   }
+
 }

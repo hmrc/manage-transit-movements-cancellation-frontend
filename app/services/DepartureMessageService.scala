@@ -32,22 +32,22 @@ import scala.xml.Node
 class DepartureMessageService @Inject() (connectors: DepartureMovementConnector) extends Logging {
 
   private def getMessageMetaData(
-    departureId: String,
-    messageType: Option[MessageType]
+      departureId: String,
+      messageType: Option[MessageType]
   )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Option[MessageMetaData]] =
     connectors
       .getMessageMetaData(departureId)
       .map {
         _.messages
-          .filter {
-            message => messageType.fold(true)(_ == message.messageType)
-          }
+          .filter(message => messageType.fold(true)(_ == message.messageType))
           .filterNot(_.status == MessageStatus.Failed)
           .sorted
           .headOption
       }
 
-  def getMessageMetaDataHead(departureId: String)(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Option[MessageMetaData]] =
+  def getMessageMetaDataHead(
+      departureId: String
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Option[MessageMetaData]] =
     getMessageMetaData(departureId, None)
 
   def getIE014(departureId: String)(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Option[CC014CType]] = {
@@ -62,12 +62,13 @@ class DepartureMessageService @Inject() (connectors: DepartureMovementConnector)
     getMessage(departureId, AllocatedMRN)
 
   private def getMessage[T](
-    departureId: String,
-    messageType: MessageType
+      departureId: String,
+      messageType: MessageType
   )(implicit ec: ExecutionContext, hc: HeaderCarrier, format: Node => T): Future[Option[T]] = (
     for {
       metaData <- OptionT(getMessageMetaData(departureId, Some(messageType)))
       message  <- OptionT.liftF(connectors.getMessage(departureId, metaData.id))
     } yield message
   ).value
+
 }

@@ -40,10 +40,16 @@ import views.html.CancellationReasonView
 
 import scala.concurrent.Future
 
-class CancellationReasonControllerSpec extends SpecBase with MockitoSugar with ScalaCheckPropertyChecks with Generators {
+class CancellationReasonControllerSpec
+    extends SpecBase
+    with MockitoSugar
+    with ScalaCheckPropertyChecks
+    with Generators {
 
-  private lazy val cancellationReasonRoute: String = routes.CancellationReasonController.onPageLoad(departureId, lrn).url
-  private val form: Form[String]                   = new CancellationReasonFormProvider()()
+  private lazy val cancellationReasonRoute: String =
+    routes.CancellationReasonController.onPageLoad(departureId, lrn).url
+
+  private val form: Form[String] = new CancellationReasonFormProvider()()
 
   private val mockSubmissionService: SubmissionService = mock[SubmissionService]
   private val mockAuditService: AuditService           = mock[AuditService]
@@ -79,7 +85,9 @@ class CancellationReasonControllerSpec extends SpecBase with MockitoSugar with S
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual routes.CannotSendCancellationRequestController.onPageLoad(departureId, lrn).url
+      redirectLocation(result).value mustEqual routes.CannotSendCancellationRequestController
+        .onPageLoad(departureId, lrn)
+        .url
     }
 
     "must redirect to CannotSendCancellationRequest page when cancellation status is not submittable on a POST" in {
@@ -95,7 +103,9 @@ class CancellationReasonControllerSpec extends SpecBase with MockitoSugar with S
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual routes.CannotSendCancellationRequestController.onPageLoad(departureId, lrn).url
+      redirectLocation(result).value mustEqual routes.CannotSendCancellationRequestController
+        .onPageLoad(departureId, lrn)
+        .url
     }
 
     "must return OK and the correct view for a GET" in {
@@ -116,94 +126,107 @@ class CancellationReasonControllerSpec extends SpecBase with MockitoSugar with S
         view(form, departureId, lrn, commentMaxLength)(request, messages).toString
     }
 
-    "must submit IE014 when IE015 found and IE028 found" in {
-      forAll(arbitrary[IE015], arbitrary[IE028]) {
-        (ie015, ie028) =>
-          beforeEach()
+    "must submit IE014 when IE015 found and IE028 found" in
+      forAll(arbitrary[IE015], arbitrary[IE028]) { (ie015, ie028) =>
+        beforeEach()
 
-          cancellationStatusSubmittable(departureId, lrn)
+        cancellationStatusSubmittable(departureId, lrn)
 
-          val userAnswers = emptyUserAnswers
-          dataRetrievalWithData(userAnswers)
+        val userAnswers = emptyUserAnswers
+        dataRetrievalWithData(userAnswers)
 
-          when(mockDepartureMessageService.getIE015(any())(any(), any())).thenReturn(Future.successful(Some(ie015)))
-          when(mockDepartureMessageService.getIE028(any())(any(), any())).thenReturn(Future.successful(Some(ie028)))
-          when(mockSubmissionService.submit(any(), any(), any(), any(), any())(any())).thenReturn(Future.successful(HttpResponse(OK, "")))
+        when(mockDepartureMessageService.getIE015(any())(any(), any())).thenReturn(Future.successful(Some(ie015)))
+        when(mockDepartureMessageService.getIE028(any())(any(), any())).thenReturn(Future.successful(Some(ie028)))
+        when(mockSubmissionService.submit(any(), any(), any(), any(), any())(any()))
+          .thenReturn(Future.successful(HttpResponse(OK, "")))
 
-          val request = FakeRequest(POST, cancellationReasonRoute)
-            .withFormUrlEncodedBody(("value", validAnswer))
+        val request = FakeRequest(POST, cancellationReasonRoute)
+          .withFormUrlEncodedBody(("value", validAnswer))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
-          redirectLocation(result).value mustEqual routes.CancellationSubmissionConfirmationController.onPageLoad(departureId, lrn).url
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.CancellationSubmissionConfirmationController
+          .onPageLoad(departureId, lrn)
+          .url
 
-          val auditedAnswers = userAnswers.setValue(CancellationReasonPage, validAnswer)
-          verify(mockAuditService).audit(eqTo(DeclarationInvalidationRequest), eqTo(auditedAnswers))(any())
-          verify(mockSubmissionService).submit(
-            eqTo(eoriNumber),
-            eqTo(ie015),
-            eqTo(Some(ie028.transitOperation.mrn)),
-            eqTo(validAnswer),
-            eqTo(DepartureId(departureId))
-          )(any())
+        val auditedAnswers = userAnswers.setValue(CancellationReasonPage, validAnswer)
+        verify(mockAuditService).audit(eqTo(DeclarationInvalidationRequest), eqTo(auditedAnswers))(any())
+        verify(mockSubmissionService).submit(
+          eqTo(eoriNumber),
+          eqTo(ie015),
+          eqTo(Some(ie028.transitOperation.mrn)),
+          eqTo(validAnswer),
+          eqTo(DepartureId(departureId))
+        )(any())
       }
-    }
 
-    "must submit IE014 when IE015 found and IE028 not found" in {
-      forAll(arbitrary[IE015]) {
-        ie015 =>
-          beforeEach()
+    "must submit IE014 when IE015 found and IE028 not found" in
+      forAll(arbitrary[IE015]) { ie015 =>
+        beforeEach()
 
-          cancellationStatusSubmittable(departureId, lrn)
+        cancellationStatusSubmittable(departureId, lrn)
 
-          val userAnswers = emptyUserAnswers
-          dataRetrievalWithData(userAnswers)
+        val userAnswers = emptyUserAnswers
+        dataRetrievalWithData(userAnswers)
 
-          when(mockDepartureMessageService.getIE015(any())(any(), any())).thenReturn(Future.successful(Some(ie015)))
-          when(mockDepartureMessageService.getIE028(any())(any(), any())).thenReturn(Future.successful(None))
-          when(mockSubmissionService.submit(any(), any(), any(), any(), any())(any())).thenReturn(Future.successful(HttpResponse(OK, "")))
+        when(mockDepartureMessageService.getIE015(any())(any(), any())).thenReturn(Future.successful(Some(ie015)))
+        when(mockDepartureMessageService.getIE028(any())(any(), any())).thenReturn(Future.successful(None))
+        when(mockSubmissionService.submit(any(), any(), any(), any(), any())(any()))
+          .thenReturn(Future.successful(HttpResponse(OK, "")))
 
-          val request = FakeRequest(POST, cancellationReasonRoute)
-            .withFormUrlEncodedBody(("value", validAnswer))
+        val request = FakeRequest(POST, cancellationReasonRoute)
+          .withFormUrlEncodedBody(("value", validAnswer))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
-          redirectLocation(result).value mustEqual routes.CancellationSubmissionConfirmationController.onPageLoad(departureId, lrn).url
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.CancellationSubmissionConfirmationController
+          .onPageLoad(departureId, lrn)
+          .url
 
-          val auditedAnswers = userAnswers.setValue(CancellationReasonPage, validAnswer)
-          verify(mockAuditService).audit(eqTo(DeclarationInvalidationRequest), eqTo(auditedAnswers))(any())
-          verify(mockSubmissionService).submit(eqTo(eoriNumber), eqTo(ie015), eqTo(None), eqTo(validAnswer), eqTo(DepartureId(departureId)))(any())
+        val auditedAnswers = userAnswers.setValue(CancellationReasonPage, validAnswer)
+        verify(mockAuditService).audit(eqTo(DeclarationInvalidationRequest), eqTo(auditedAnswers))(any())
+        verify(mockSubmissionService).submit(
+          eqTo(eoriNumber),
+          eqTo(ie015),
+          eqTo(None),
+          eqTo(validAnswer),
+          eqTo(DepartureId(departureId))
+        )(any())
       }
-    }
 
-    "must redirect to technical difficulties when cannot submit" in {
-      forAll(arbitrary[IE015], Gen.choose(400: Int, 599: Int)) {
-        (ie015, errorCode) =>
-          beforeEach()
+    "must redirect to technical difficulties when cannot submit" in
+      forAll(arbitrary[IE015], Gen.choose(400: Int, 599: Int)) { (ie015, errorCode) =>
+        beforeEach()
 
-          cancellationStatusSubmittable(departureId, lrn)
+        cancellationStatusSubmittable(departureId, lrn)
 
-          val userAnswers = emptyUserAnswers
-          dataRetrievalWithData(userAnswers)
+        val userAnswers = emptyUserAnswers
+        dataRetrievalWithData(userAnswers)
 
-          when(mockDepartureMessageService.getIE015(any())(any(), any())).thenReturn(Future.successful(Some(ie015)))
-          when(mockDepartureMessageService.getIE028(any())(any(), any())).thenReturn(Future.successful(None))
-          when(mockSubmissionService.submit(any(), any(), any(), any(), any())(any())).thenReturn(Future.successful(HttpResponse(errorCode, "")))
+        when(mockDepartureMessageService.getIE015(any())(any(), any())).thenReturn(Future.successful(Some(ie015)))
+        when(mockDepartureMessageService.getIE028(any())(any(), any())).thenReturn(Future.successful(None))
+        when(mockSubmissionService.submit(any(), any(), any(), any(), any())(any()))
+          .thenReturn(Future.successful(HttpResponse(errorCode, "")))
 
-          val request = FakeRequest(POST, cancellationReasonRoute)
-            .withFormUrlEncodedBody(("value", validAnswer))
+        val request = FakeRequest(POST, cancellationReasonRoute)
+          .withFormUrlEncodedBody(("value", validAnswer))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
-          redirectLocation(result).value mustEqual routes.ErrorController.technicalDifficulties().url
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.ErrorController.technicalDifficulties().url
 
-          verifyNoInteractions(mockAuditService)
-          verify(mockSubmissionService).submit(eqTo(eoriNumber), eqTo(ie015), eqTo(None), eqTo(validAnswer), eqTo(DepartureId(departureId)))(any())
+        verifyNoInteractions(mockAuditService)
+        verify(mockSubmissionService).submit(
+          eqTo(eoriNumber),
+          eqTo(ie015),
+          eqTo(None),
+          eqTo(validAnswer),
+          eqTo(DepartureId(departureId))
+        )(any())
       }
-    }
 
     "must redirect to the technicalDifficulties page when no ieo15Data found" in {
       cancellationStatusSubmittable(departureId, lrn)
@@ -268,4 +291,5 @@ class CancellationReasonControllerSpec extends SpecBase with MockitoSugar with S
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

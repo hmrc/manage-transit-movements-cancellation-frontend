@@ -35,4 +35,5 @@ class UnauthorisedWithGroupAccessControllerSpec extends SpecBase {
       status(result) mustEqual UNAUTHORIZED
     }
   }
+
 }
