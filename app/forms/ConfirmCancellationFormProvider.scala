@@ -27,4 +27,5 @@ class ConfirmCancellationFormProvider @Inject() extends Mappings {
     Form(
       "value" -> boolean("confirmCancellation.error.required")
     )
+
 }

@@ -25,5 +25,7 @@ package object services {
         case Right(value) => value
         case Left(ex)     => throw ex
       }
+
   }
+
 }

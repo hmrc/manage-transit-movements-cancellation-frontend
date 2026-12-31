@@ -23,9 +23,8 @@ trait CharacterCountViewBehaviours extends QuestionViewBehaviours[String] {
 
       "when rendered" - {
 
-        "must contain a textarea" in {
+        "must contain a textarea" in
           assert(getElementsByTag(doc, "textarea").size > 0)
-        }
 
         "must bind a data module" in {
           val module = getElementByClass(doc, "govuk-character-count").attr("data-module")
@@ -37,16 +36,16 @@ trait CharacterCountViewBehaviours extends QuestionViewBehaviours[String] {
           module mustEqual maxLength.toString
         }
 
-        behave like pageWithoutErrorSummary()
+        behave.like(pageWithoutErrorSummary())
       }
 
       "when rendered with a valid value" - {
         val docWithValidValue = parseView(applyView(form.fill("answer")))
 
-        behave like pageWithoutErrorSummary(docWithValidValue)
+        behave.like(pageWithoutErrorSummary(docWithValidValue))
       }
 
-      behave like pageWithErrorSummary()
+      behave.like(pageWithErrorSummary())
     }
 
 }

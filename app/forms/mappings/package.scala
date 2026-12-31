@@ -23,9 +23,9 @@ package object mappings {
     def groupByPreserveOrder[K](f: A => K): Seq[(K, Iterable[A])] = {
       val keys   = value.map(f).distinct
       val groups = value.groupBy(f)
-      keys.map {
-        key => key -> groups(key)
-      }
+      keys.map(key => key -> groups(key))
     }
+
   }
+
 }

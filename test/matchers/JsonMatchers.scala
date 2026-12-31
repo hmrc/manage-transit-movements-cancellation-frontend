@@ -25,9 +25,7 @@ trait JsonMatchers {
 
     def apply(left: JsObject): MatchResult = {
 
-      val mismatches = json.keys.filter(
-        key => (left \ key) != (json \ key)
-      )
+      val mismatches = json.keys.filter(key => (left \ key) != (json \ key))
 
       MatchResult(
         mismatches.isEmpty,
@@ -35,6 +33,7 @@ trait JsonMatchers {
         s"""$left matched for key(s) ${json.keys.mkString(", ")}"""
       )
     }
+
   }
 
   def containJson(expectedJson: JsObject) = new JsonContains(expectedJson)

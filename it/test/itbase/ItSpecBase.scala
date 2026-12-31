@@ -25,7 +25,13 @@ import play.api.Application
 import play.api.inject.guice.GuiceApplicationBuilder
 import uk.gov.hmrc.http.HeaderCarrier
 
-trait ItSpecBase extends AnyFreeSpec with Matchers with ScalaFutures with OptionValues with GuiceOneServerPerSuite with IntegrationPatience {
+trait ItSpecBase
+    extends AnyFreeSpec
+    with Matchers
+    with ScalaFutures
+    with OptionValues
+    with GuiceOneServerPerSuite
+    with IntegrationPatience {
 
   val departureId: String = "AB123"
 
@@ -36,7 +42,7 @@ trait ItSpecBase extends AnyFreeSpec with Matchers with ScalaFutures with Option
       .configure("metrics.enabled" -> false)
       .configure("logger.level" -> "INFO")
 
-  final override def fakeApplication(): Application =
+  override final def fakeApplication(): Application =
     guiceApplicationBuilder()
       .build()
 

@@ -51,32 +51,30 @@ class CancellationSubmissionConfirmationControllerSpec extends SpecBase with Sca
 
   "CancellationSubmissionConfirmation Controller" - {
 
-    "must return OK and the correct view for a GET" in {
-      forAll(arbitrary[CC014CType]) {
-        ie014 =>
-          beforeEach()
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[CC014CType]) { ie014 =>
+        beforeEach()
 
-          when(mockDepartureMessageService.getIE014(any())(any(), any()))
-            .thenReturn(Future.successful(Some(ie014)))
+        when(mockDepartureMessageService.getIE014(any())(any(), any()))
+          .thenReturn(Future.successful(Some(ie014)))
 
-          when(mockSessionRepository.remove(any(), any()))
-            .thenReturn(Future.successful(true))
+        when(mockSessionRepository.remove(any(), any()))
+          .thenReturn(Future.successful(true))
 
-          val request = FakeRequest(GET, cancellationSubmittedRoute)
+        val request = FakeRequest(GET, cancellationSubmittedRoute)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          val view = injector.instanceOf[CancellationSubmissionConfirmationView]
+        val view = injector.instanceOf[CancellationSubmissionConfirmationView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(lrn)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(lrn)(request, messages).toString
 
-          verify(mockDepartureMessageService).getIE014(eqTo(departureId))(any(), any())
-          verify(mockSessionRepository).remove(eqTo(departureId), eqTo(eoriNumber))
+        verify(mockDepartureMessageService).getIE014(eqTo(departureId))(any(), any())
+        verify(mockSessionRepository).remove(eqTo(departureId), eqTo(eoriNumber))
       }
-    }
 
     "must redirect to tech difficulties" - {
       "when IE014 not found" in {
@@ -96,4 +94,5 @@ class CancellationSubmissionConfirmationControllerSpec extends SpecBase with Sca
       }
     }
   }
+
 }

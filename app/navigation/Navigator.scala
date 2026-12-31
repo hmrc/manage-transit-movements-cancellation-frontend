@@ -27,14 +27,15 @@ import uk.gov.hmrc.http.HttpVerbs.GET
 @Singleton
 class Navigator @Inject() (val appConfig: FrontendAppConfig) {
 
-  protected def normalRoutes(departureId: String, lrn: LocalReferenceNumber): PartialFunction[Page, UserAnswers => Option[Call]] = {
-
-    case ConfirmCancellationPage =>
-      ua => confirmCancellationRoute(ua, departureId, lrn)
+  protected def normalRoutes(
+      departureId: String,
+      lrn: LocalReferenceNumber
+  ): PartialFunction[Page, UserAnswers => Option[Call]] = { case ConfirmCancellationPage =>
+    ua => confirmCancellationRoute(ua, departureId, lrn)
   }
 
   def confirmCancellationRoute(ua: UserAnswers, departureId: String, lrn: LocalReferenceNumber): Option[Call] =
-    ua.get(ConfirmCancellationPage) map {
+    ua.get(ConfirmCancellationPage).map {
       case true =>
         routes.CancellationReasonController.onPageLoad(departureId, lrn)
       case false =>
@@ -52,4 +53,5 @@ class Navigator @Inject() (val appConfig: FrontendAppConfig) {
       case None       => routes.ConfirmCancellationController.onPageLoad(departureId, lrn)
       case Some(call) => handleCall(userAnswers, call)
     }
+
 }

@@ -31,7 +31,14 @@ import uk.gov.hmrc.http.HeaderCarrier
 
 import java.time.Instant
 
-trait SpecBase extends AnyFreeSpec with Matchers with OptionValues with TryValues with ScalaFutures with BeforeAndAfterEach with MockApplicationBuilder {
+trait SpecBase
+    extends AnyFreeSpec
+    with Matchers
+    with OptionValues
+    with TryValues
+    with ScalaFutures
+    with BeforeAndAfterEach
+    with MockApplicationBuilder {
 
   val departureId: String = "AB123"
 
@@ -54,6 +61,7 @@ trait SpecBase extends AnyFreeSpec with Matchers with OptionValues with TryValue
 
     def removeValue(page: QuestionPage[?]): UserAnswers =
       userAnswers.remove(page).success.value
+
   }
 
 }

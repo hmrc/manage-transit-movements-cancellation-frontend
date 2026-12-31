@@ -40,13 +40,17 @@ class AuditServiceSpec extends SpecBase {
         service.audit(DeclarationInvalidationRequest, userAnswers)
 
         val expectedDetail = Json.parse(s"""
-            |{
-            |  "channel" : "web",
-            |  "detail" : ${Json.toJson(userAnswers)(UserAnswers.auditWrites)}
-            |}
-            |""".stripMargin)
+                                           |{
+                                           |  "channel" : "web",
+                                           |  "detail" : ${Json.toJson(userAnswers)(UserAnswers.auditWrites)}
+                                           |}
+                                           |""".stripMargin)
 
-        verify(mockAuditConnector).sendExplicitAudit(eqTo(DeclarationInvalidationRequest.name), eqTo(expectedDetail))(any(), any(), any())
+        verify(mockAuditConnector).sendExplicitAudit(eqTo(DeclarationInvalidationRequest.name), eqTo(expectedDetail))(
+          any(),
+          any(),
+          any()
+        )
       }
     }
   }

@@ -43,20 +43,30 @@ class CheckCancellationStatusSpec extends SpecBase with Generators {
   "ArrivalStatusAction" - {
     "must return None when one of the allowed statuses" in {
       val messageType: Gen[MessageType] =
-        Gen.oneOf(DepartureNotification, AllocatedMRN, GuaranteeRejected, GoodsUnderControl, DeclarationSent, AmendmentAcceptance, InvalidationDecision)
+        Gen.oneOf(
+          DepartureNotification,
+          AllocatedMRN,
+          GuaranteeRejected,
+          GoodsUnderControl,
+          DeclarationSent,
+          AmendmentAcceptance,
+          InvalidationDecision
+        )
 
-      forAll(messageType) {
-        messageType =>
-          when(mockDepartureMessageService.getMessageMetaDataHead(any())(any(), any()))
-            .thenReturn(Future.successful(Some(MessageMetaData("", messageType, LocalDateTime.now(), MessageStatus.Success))))
+      forAll(messageType) { messageType =>
+        when(mockDepartureMessageService.getMessageMetaDataHead(any())(any(), any()))
+          .thenReturn(
+            Future.successful(Some(MessageMetaData("", messageType, LocalDateTime.now(), MessageStatus.Success)))
+          )
 
-          val checkCancellationStatus = new CheckCancellationStatusProvider(mockDepartureMessageService)
+        val checkCancellationStatus = new CheckCancellationStatusProvider(mockDepartureMessageService)
 
-          val testRequest = IdentifierRequest(FakeRequest(GET, "/"), EoriNumber("eori"))
+        val testRequest = IdentifierRequest(FakeRequest(GET, "/"), EoriNumber("eori"))
 
-          val result: Future[Result] = checkCancellationStatus.apply(departureId, lrn).invokeBlock(testRequest, fakeOkResult)
+        val result: Future[Result] =
+          checkCancellationStatus.apply(departureId, lrn).invokeBlock(testRequest, fakeOkResult)
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
       }
 
     }
@@ -66,17 +76,22 @@ class CheckCancellationStatusSpec extends SpecBase with Generators {
       val messageType = Gen.alphaNumStr.map(MessageType.Other.apply).sample.value
 
       when(mockDepartureMessageService.getMessageMetaDataHead(any())(any(), any()))
-        .thenReturn(Future.successful(Some(MessageMetaData("", messageType, LocalDateTime.now(), MessageStatus.Success))))
+        .thenReturn(
+          Future.successful(Some(MessageMetaData("", messageType, LocalDateTime.now(), MessageStatus.Success)))
+        )
 
       val checkCancellationStatus = new CheckCancellationStatusProvider(mockDepartureMessageService)
 
       val testRequest = IdentifierRequest(FakeRequest(GET, "/"), EoriNumber("eori"))
 
-      val result: Future[Result] = checkCancellationStatus.apply(departureId, lrn).invokeBlock(testRequest, fakeOkResult)
+      val result: Future[Result] =
+        checkCancellationStatus.apply(departureId, lrn).invokeBlock(testRequest, fakeOkResult)
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual controllers.routes.CannotSendCancellationRequestController.onPageLoad(departureId, lrn).url
+      redirectLocation(result).value mustEqual controllers.routes.CannotSendCancellationRequestController
+        .onPageLoad(departureId, lrn)
+        .url
     }
 
     "must return 303 and redirect to error page when message returns none" in {
@@ -88,7 +103,8 @@ class CheckCancellationStatusSpec extends SpecBase with Generators {
 
       val testRequest = IdentifierRequest(FakeRequest(GET, "/"), EoriNumber("eori"))
 
-      val result: Future[Result] = checkCancellationStatus.apply(departureId, lrn).invokeBlock(testRequest, fakeOkResult)
+      val result: Future[Result] =
+        checkCancellationStatus.apply(departureId, lrn).invokeBlock(testRequest, fakeOkResult)
 
       status(result) mustEqual SEE_OTHER
 
@@ -96,4 +112,5 @@ class CheckCancellationStatusSpec extends SpecBase with Generators {
         controllers.routes.ErrorController.technicalDifficulties().url
     }
   }
+
 }

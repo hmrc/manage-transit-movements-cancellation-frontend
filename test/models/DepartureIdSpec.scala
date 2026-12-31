@@ -51,4 +51,5 @@ class DepartureIdSpec extends SpecBase with EitherValues {
       json.validate[DepartureId] mustBe a[JsError]
     }
   }
+
 }

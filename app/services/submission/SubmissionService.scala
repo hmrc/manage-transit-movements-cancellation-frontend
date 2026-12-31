@@ -30,20 +30,20 @@ import scala.concurrent.Future
 import scala.xml.{NamespaceBinding, NodeSeq}
 
 class SubmissionService @Inject() (
-  dateTimeService: DateTimeService,
-  messageIdentificationService: MessageIdentificationService,
-  connector: DepartureMovementConnector,
-  config: FrontendAppConfig
+    dateTimeService: DateTimeService,
+    messageIdentificationService: MessageIdentificationService,
+    connector: DepartureMovementConnector,
+    config: FrontendAppConfig
 ) {
 
   private val scope: NamespaceBinding = scalaxb.toScope(Some("ncts") -> "http://ncts.dgtaxud.ec")
 
   def submit(
-    eoriNumber: EoriNumber,
-    ie015: IE015,
-    mrn: Option[String],
-    justification: String,
-    departureId: DepartureId
+      eoriNumber: EoriNumber,
+      ie015: IE015,
+      mrn: Option[String],
+      justification: String,
+      departureId: DepartureId
   )(implicit hc: HeaderCarrier): Future[HttpResponse] =
     connector.submit(buildXml(eoriNumber, ie015, mrn, justification), departureId)
 
@@ -91,4 +91,5 @@ class SubmissionService @Inject() (
       initiatedByCustoms = Number0,
       justification = Some(justification)
     )
+
 }

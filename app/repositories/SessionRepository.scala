@@ -30,9 +30,9 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class SessionRepository @Inject() (
-  mongoComponent: MongoComponent,
-  appConfig: FrontendAppConfig,
-  dateTimeService: DateTimeService
+    mongoComponent: MongoComponent,
+    appConfig: FrontendAppConfig,
+    dateTimeService: DateTimeService
 )(implicit ec: ExecutionContext, sensitiveFormats: SensitiveFormats)
     extends PlayMongoRepository[UserAnswers](
       mongoComponent = mongoComponent,
@@ -72,6 +72,7 @@ class SessionRepository @Inject() (
       .toFuture()
       .map(_.wasAcknowledged())
   }
+
 }
 
 object SessionRepository {
@@ -79,7 +80,8 @@ object SessionRepository {
   def indexes(appConfig: FrontendAppConfig): Seq[IndexModel] = {
     val userAnswersLastUpdatedIndex: IndexModel = IndexModel(
       keys = Indexes.ascending("lastUpdated"),
-      indexOptions = IndexOptions().name("user-answers-last-updated-index").expireAfter(appConfig.cacheTtl.toLong, TimeUnit.SECONDS)
+      indexOptions =
+        IndexOptions().name("user-answers-last-updated-index").expireAfter(appConfig.cacheTtl.toLong, TimeUnit.SECONDS)
     )
 
     Seq(userAnswersLastUpdatedIndex)

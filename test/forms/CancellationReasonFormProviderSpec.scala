@@ -33,16 +33,20 @@ class CancellationReasonFormProviderSpec extends StringFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(commentMaxLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(commentMaxLength)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
     "must not bind strings with invalid characters" in {
@@ -51,11 +55,11 @@ class CancellationReasonFormProviderSpec extends StringFieldBehaviours {
 
       val expectedError: FormError = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma))
       val generator: Gen[String]   = RegexpGen.from(s"[!£^*(){}_+=:;|`~±üçñèé@]{35}")
-      forAll(generator) {
-        invalidString =>
-          val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-          result.errors must contain(expectedError)
+      forAll(generator) { invalidString =>
+        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+        result.errors must contain(expectedError)
       }
     }
   }
+
 }

@@ -33,4 +33,5 @@ class AuditService @Inject() (auditConnector: AuditConnector)(implicit ec: Execu
     "channel" -> "web",
     "detail"  -> Json.toJson(details)
   )
+
 }

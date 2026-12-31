@@ -59,7 +59,8 @@ trait ScalaxbModelGenerators {
       )
     }
 
-  implicit lazy val arbitraryCustomsOfficeOfDestinationDeclaredType01: Arbitrary[CustomsOfficeOfDestinationDeclaredType01] =
+  implicit lazy val arbitraryCustomsOfficeOfDestinationDeclaredType01
+      : Arbitrary[CustomsOfficeOfDestinationDeclaredType01] =
     Arbitrary {
       for {
         referenceNumber <- nonEmptyString
@@ -149,4 +150,5 @@ trait ScalaxbModelGenerators {
         justification = justification
       )
     }
+
 }

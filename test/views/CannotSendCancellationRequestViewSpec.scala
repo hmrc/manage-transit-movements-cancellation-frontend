@@ -33,23 +33,30 @@ class CannotSendCancellationRequestViewSpec extends FeedbackViewBehaviours {
 
   override val prefix: String = "cannotSendCancellationRequest"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This declaration is LRN: $lrn")
+  behave.like(pageWithCaption(s"This declaration is LRN: $lrn"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This may be because the goods have already been released or the office of departure has rejected the declaration.")
-
-  behave like pageWithLink(
-    id = "viewStatus",
-    expectedText = "View the status of this declaration",
-    expectedHref = "http://localhost:9485/manage-transit-movements/view-departure-declarations"
+  behave.like(
+    pageWithContent(
+      "p",
+      "This may be because the goods have already been released or the office of departure has rejected the declaration."
+    )
   )
 
-  behave like pageWithFeedback()
+  behave.like(
+    pageWithLink(
+      id = "viewStatus",
+      expectedText = "View the status of this declaration",
+      expectedHref = "http://localhost:9485/manage-transit-movements/view-departure-declarations"
+    )
+  )
 
-  behave like pageWithContent("p", paragraph)
+  behave.like(pageWithFeedback())
+
+  behave.like(pageWithContent("p", paragraph))
 }

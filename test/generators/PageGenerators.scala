@@ -27,4 +27,5 @@ trait PageGenerators {
 
   implicit lazy val arbitraryConfirmCancellationPage: Arbitrary[ConfirmCancellationPage.type] =
     Arbitrary(ConfirmCancellationPage)
+
 }

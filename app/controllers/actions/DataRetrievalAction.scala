@@ -25,10 +25,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class DataRetrievalActionProviderImpl @Inject() (sessionRepository: SessionRepository)(implicit ec: ExecutionContext) extends DataRetrievalActionProvider {
+class DataRetrievalActionProviderImpl @Inject() (sessionRepository: SessionRepository)(implicit ec: ExecutionContext)
+    extends DataRetrievalActionProvider {
 
   def apply(departureId: String): ActionTransformer[IdentifierRequest, OptionalDataRequest] =
     new DataRetrievalAction(departureId, sessionRepository)
+
 }
 
 trait DataRetrievalActionProvider {
@@ -37,14 +39,14 @@ trait DataRetrievalActionProvider {
 }
 
 class DataRetrievalAction(
-  departureId: String,
-  sessionRepository: SessionRepository
+    departureId: String,
+    sessionRepository: SessionRepository
 )(implicit val executionContext: ExecutionContext)
     extends ActionTransformer[IdentifierRequest, OptionalDataRequest] {
 
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalDataRequest[A]] =
-    sessionRepository.get(departureId).map {
-      userAnswers =>
-        OptionalDataRequest(request.request, request.eoriNumber, userAnswers)
+    sessionRepository.get(departureId).map { userAnswers =>
+      OptionalDataRequest(request.request, request.eoriNumber, userAnswers)
     }
+
 }

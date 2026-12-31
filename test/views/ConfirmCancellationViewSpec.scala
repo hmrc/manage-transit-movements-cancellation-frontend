@@ -31,15 +31,15 @@ class ConfirmCancellationViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "confirmCancellation"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithCaption(s"This declaration is LRN: $lrn")
+  behave.like(pageWithCaption(s"This declaration is LRN: $lrn"))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

@@ -23,12 +23,11 @@ import views.html.UnauthorisedGroupAccessView
 
 import javax.inject.Inject
 
-class UnauthorisedWithGroupAccessController @Inject() (val controllerComponents: MessagesControllerComponents, view: UnauthorisedGroupAccessView)
-    extends FrontendBaseController
+class UnauthorisedWithGroupAccessController @Inject() (
+    val controllerComponents: MessagesControllerComponents,
+    view: UnauthorisedGroupAccessView
+) extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = Action {
-    implicit request =>
-      Unauthorized(view())
-  }
+  def onPageLoad(): Action[AnyContent] = Action(implicit request => Unauthorized(view()))
 }

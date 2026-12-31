@@ -80,4 +80,5 @@ class ErrorControllerSpec extends SpecBase {
       }
     }
   }
+
 }

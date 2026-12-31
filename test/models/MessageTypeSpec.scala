@@ -55,12 +55,11 @@ class MessageTypeSpec extends SpecBase with ScalaCheckPropertyChecks {
       json.validate[MessageType].get mustEqual AmendmentAcceptance
     }
 
-    "when something else" in {
-      forAll(Gen.alphaNumStr) {
-        code =>
-          val json = JsString(code)
-          json.validate[MessageType].get mustEqual Other(code)
+    "when something else" in
+      forAll(Gen.alphaNumStr) { code =>
+        val json = JsString(code)
+        json.validate[MessageType].get mustEqual Other(code)
       }
-    }
   }
+
 }

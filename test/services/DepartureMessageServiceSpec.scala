@@ -49,7 +49,12 @@ class DepartureMessageServiceSpec extends SpecBase with ScalaCheckPropertyChecks
     MessageMetaData("message4Id", AllocatedMRN, LocalDateTime.now().plusDays(2), MessageStatus.Success)
 
   private val message5: MessageMetaData =
-    MessageMetaData("message5Id", DeclarationInvalidationRequest, LocalDateTime.now().plusDays(3), MessageStatus.Success)
+    MessageMetaData(
+      "message5Id",
+      DeclarationInvalidationRequest,
+      LocalDateTime.now().plusDays(3),
+      MessageStatus.Success
+    )
 
   private val message6: MessageMetaData =
     MessageMetaData("message6Id", InvalidationDecision, LocalDateTime.now().plusDays(3), MessageStatus.Success)
@@ -75,8 +80,10 @@ class DepartureMessageServiceSpec extends SpecBase with ScalaCheckPropertyChecks
         }
 
         "when latest status is Failed" in {
-          val message1 = MessageMetaData("message1Id", DepartureNotification, LocalDateTime.now(), MessageStatus.Success)
-          val message2 = MessageMetaData("message2Id", DeclarationInvalidationRequest, LocalDateTime.now(), MessageStatus.Failed)
+          val message1 =
+            MessageMetaData("message1Id", DepartureNotification, LocalDateTime.now(), MessageStatus.Success)
+          val message2 =
+            MessageMetaData("message2Id", DeclarationInvalidationRequest, LocalDateTime.now(), MessageStatus.Failed)
           val messages = DepartureMessages(List(message1, message2))
 
           when(mockConnector.getMessageMetaData(any())(any())).thenReturn(Future.successful(messages))
@@ -89,54 +96,49 @@ class DepartureMessageServiceSpec extends SpecBase with ScalaCheckPropertyChecks
     }
 
     "getIE014" - {
-      "when success" in {
-        forAll(arbitrary[CC014CType]) {
-          ie014 =>
-            beforeEach()
+      "when success" in
+        forAll(arbitrary[CC014CType]) { ie014 =>
+          beforeEach()
 
-            when(mockConnector.getMessageMetaData(any())(any())).thenReturn(Future.successful(departureMessages))
-            when(mockConnector.getMessage(any(), any())(any(), any())).thenReturn(Future.successful(ie014))
+          when(mockConnector.getMessageMetaData(any())(any())).thenReturn(Future.successful(departureMessages))
+          when(mockConnector.getMessage(any(), any())(any(), any())).thenReturn(Future.successful(ie014))
 
-            service.getIE014(departureId).futureValue.value mustEqual ie014
+          service.getIE014(departureId).futureValue.value mustEqual ie014
 
-            verify(mockConnector).getMessageMetaData(eqTo(departureId))(any())
-            verify(mockConnector).getMessage(eqTo(departureId), eqTo("message5Id"))(any(), any())
+          verify(mockConnector).getMessageMetaData(eqTo(departureId))(any())
+          verify(mockConnector).getMessage(eqTo(departureId), eqTo("message5Id"))(any(), any())
         }
-      }
     }
 
     "getIE015" - {
-      "when success" in {
-        forAll(arbitrary[IE015]) {
-          ie015 =>
-            beforeEach()
+      "when success" in
+        forAll(arbitrary[IE015]) { ie015 =>
+          beforeEach()
 
-            when(mockConnector.getMessageMetaData(any())(any())).thenReturn(Future.successful(departureMessages))
-            when(mockConnector.getMessage[IE015](any(), any())(any(), any())).thenReturn(Future.successful(ie015))
+          when(mockConnector.getMessageMetaData(any())(any())).thenReturn(Future.successful(departureMessages))
+          when(mockConnector.getMessage[IE015](any(), any())(any(), any())).thenReturn(Future.successful(ie015))
 
-            service.getIE015(departureId).futureValue.value mustEqual ie015
+          service.getIE015(departureId).futureValue.value mustEqual ie015
 
-            verify(mockConnector).getMessageMetaData(eqTo(departureId))(any())
-            verify(mockConnector).getMessage[IE015](eqTo(departureId), eqTo("message1Id"))(any(), any())
+          verify(mockConnector).getMessageMetaData(eqTo(departureId))(any())
+          verify(mockConnector).getMessage[IE015](eqTo(departureId), eqTo("message1Id"))(any(), any())
         }
-      }
     }
 
     "getIE028" - {
-      "when success" in {
-        forAll(arbitrary[IE028]) {
-          ie028 =>
-            beforeEach()
+      "when success" in
+        forAll(arbitrary[IE028]) { ie028 =>
+          beforeEach()
 
-            when(mockConnector.getMessageMetaData(any())(any())).thenReturn(Future.successful(departureMessages))
-            when(mockConnector.getMessage[IE028](any(), any())(any(), any())).thenReturn(Future.successful(ie028))
+          when(mockConnector.getMessageMetaData(any())(any())).thenReturn(Future.successful(departureMessages))
+          when(mockConnector.getMessage[IE028](any(), any())(any(), any())).thenReturn(Future.successful(ie028))
 
-            service.getIE028(departureId).futureValue.value mustEqual ie028
+          service.getIE028(departureId).futureValue.value mustEqual ie028
 
-            verify(mockConnector).getMessageMetaData(eqTo(departureId))(any())
-            verify(mockConnector).getMessage[IE028](eqTo(departureId), eqTo("message4Id"))(any(), any())
+          verify(mockConnector).getMessageMetaData(eqTo(departureId))(any())
+          verify(mockConnector).getMessage[IE028](eqTo(departureId), eqTo("message4Id"))(any(), any())
         }
-      }
     }
   }
+
 }

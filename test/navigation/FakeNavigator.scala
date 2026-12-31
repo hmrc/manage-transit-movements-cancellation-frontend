@@ -25,6 +25,7 @@ import javax.inject.Inject
 
 class FakeNavigator @Inject() (desiredRoute: Call, appConfig: FrontendAppConfig) extends Navigator(appConfig) {
 
-  override def nextPage(page: Page, userAnswers: UserAnswers, departureId: String, lrn: LocalReferenceNumber): Call = desiredRoute
+  override def nextPage(page: Page, userAnswers: UserAnswers, departureId: String, lrn: LocalReferenceNumber): Call =
+    desiredRoute
 
 }
