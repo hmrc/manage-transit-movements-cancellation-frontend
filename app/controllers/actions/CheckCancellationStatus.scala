@@ -29,16 +29,19 @@ import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class CheckCancellationStatusProvider @Inject() (departureMessageService: DepartureMessageService)(implicit ec: ExecutionContext) {
+class CheckCancellationStatusProvider @Inject() (departureMessageService: DepartureMessageService)(
+    implicit ec: ExecutionContext
+) {
 
   def apply(departureId: String, lrn: LocalReferenceNumber): ActionFilter[IdentifierRequest] =
     new CheckCancellationStatus(departureId, lrn, departureMessageService)
+
 }
 
 class CheckCancellationStatus(
-  departureId: String,
-  lrn: LocalReferenceNumber,
-  departureMessageService: DepartureMessageService
+    departureId: String,
+    lrn: LocalReferenceNumber,
+    departureMessageService: DepartureMessageService
 )(implicit protected val executionContext: ExecutionContext)
     extends ActionFilter[IdentifierRequest]
     with Logging {

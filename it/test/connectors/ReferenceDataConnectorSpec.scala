@@ -48,56 +48,59 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
   "Reference Data" - {
     "getCustomsOffice" - {
-        val code = "XI000014"
-        val url  = s"/$baseUrl/lists/CustomsOffices?referenceNumbers=$code"
+      val code = "XI000014"
+      val url  = s"/$baseUrl/lists/CustomsOffices?referenceNumbers=$code"
 
-        val customsOfficeResponseJson: String =
-          """
-            |[
-            |  {
-            |    "customsOfficeLsd": {
-            |      "languageCode": "EN",
-            |      "customsOfficeUsualName": "Glasgow Airport"
-            |    },
-            |    "phoneNumber": "+44(0)300 106 3520",
-            |    "referenceNumber": "GB000054",
-            |    "countryCode": "GB"
-            |  },
-            |  {
-            |    "customsOfficeLsd": {
-            |      "languageCode": "EN",
-            |      "customsOfficeUsualName": "Belfast International Airport"
-            |    },
-            |    "phoneNumber": "+44 (0)3000 575 988",
-            |    "referenceNumber": "XI000014",
-            |    "countryCode": "XI"
-            |  }
-            |]
-            |""".stripMargin
+      val customsOfficeResponseJson: String =
+        """
+          |[
+          |  {
+          |    "customsOfficeLsd": {
+          |      "languageCode": "EN",
+          |      "customsOfficeUsualName": "Glasgow Airport"
+          |    },
+          |    "phoneNumber": "+44(0)300 106 3520",
+          |    "referenceNumber": "GB000054",
+          |    "countryCode": "GB"
+          |  },
+          |  {
+          |    "customsOfficeLsd": {
+          |      "languageCode": "EN",
+          |      "customsOfficeUsualName": "Belfast International Airport"
+          |    },
+          |    "phoneNumber": "+44 (0)3000 575 988",
+          |    "referenceNumber": "XI000014",
+          |    "countryCode": "XI"
+          |  }
+          |]
+          |""".stripMargin
 
-        "should handle a 200 response for customs office with code end point" in {
-              server.stubFor(
-                get(urlEqualTo(url))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-                  .willReturn(okJson(customsOfficeResponseJson))
-              )
+      "should handle a 200 response for customs office with code end point" in {
+        server.stubFor(
+          get(urlEqualTo(url))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+            .willReturn(okJson(customsOfficeResponseJson))
+        )
 
-              val expectedResult = CustomsOffice("XI000014", "Belfast International Airport", "XI", Some("+44 (0)3000 575 988"))
+        val expectedResult =
+          CustomsOffice("XI000014", "Belfast International Airport", "XI", Some("+44 (0)3000 575 988"))
 
-              connector.getCustomsOffice(code).futureValue.value mustEqual expectedResult
-        }
+        connector.getCustomsOffice(code).futureValue.value mustEqual expectedResult
+      }
 
-        "should throw a NoReferenceDataFoundException for an empty response" in {
-          checkNoReferenceDataFoundResponse(url, emptyPhase6ResponseJson, connector.getCustomsOffice(code))
-        }
+      "should throw a NoReferenceDataFoundException for an empty response" in
+        checkNoReferenceDataFoundResponse(url, emptyPhase6ResponseJson, connector.getCustomsOffice(code))
 
-        "should handle client and server errors for customs office end point" in {
-          checkErrorResponse(url, connector.getCustomsOffice(code))
-        }
+      "should handle client and server errors for customs office end point" in
+        checkErrorResponse(url, connector.getCustomsOffice(code))
     }
   }
 
-  private def checkNoReferenceDataFoundResponse(url: String, json: String, result: => Future[Either[Exception, ?]]): Assertion = {
+  private def checkNoReferenceDataFoundResponse(
+      url: String,
+      json: String,
+      result: => Future[Either[Exception, ?]]
+  ): Assertion = {
     server.stubFor(
       get(urlEqualTo(url))
         .willReturn(okJson(json))
@@ -109,19 +112,19 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
   private def checkErrorResponse(url: String, result: => Future[Either[Exception, ?]]): Assertion = {
     val errorResponses: Gen[Int] = Gen.chooseNum(400: Int, 599: Int)
 
-    forAll(errorResponses) {
-      errorResponse =>
-        server.stubFor(
-          get(urlEqualTo(url))
-            .willReturn(
-              aResponse()
-                .withStatus(errorResponse)
-            )
-        )
+    forAll(errorResponses) { errorResponse =>
+      server.stubFor(
+        get(urlEqualTo(url))
+          .willReturn(
+            aResponse()
+              .withStatus(errorResponse)
+          )
+      )
 
-        result.futureValue.left.value mustBe an[Exception]
+      result.futureValue.left.value mustBe an[Exception]
     }
   }
+
 }
 
 object ReferenceDataConnectorSpec {
@@ -137,4 +140,5 @@ object ReferenceDataConnectorSpec {
     """
       |[]
       |""".stripMargin
+
 }

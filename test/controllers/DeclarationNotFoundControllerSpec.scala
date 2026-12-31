@@ -35,4 +35,5 @@ class DeclarationNotFoundControllerSpec extends SpecBase {
       status(result) mustEqual NOT_FOUND
     }
   }
+
 }

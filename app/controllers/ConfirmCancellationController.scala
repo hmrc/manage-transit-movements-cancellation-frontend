@@ -30,12 +30,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ConfirmCancellationController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  formProvider: ConfirmCancellationFormProvider,
-  navigator: Navigator,
-  val controllerComponents: MessagesControllerComponents,
-  view: ConfirmCancellationView
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    formProvider: ConfirmCancellationFormProvider,
+    navigator: Navigator,
+    val controllerComponents: MessagesControllerComponents,
+    view: ConfirmCancellationView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -43,17 +43,16 @@ class ConfirmCancellationController @Inject() (
   private val form = formProvider()
 
   def onPageLoad(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] =
-    actions.requireDataAndCheckCancellationStatus(departureId, lrn) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(ConfirmCancellationPage) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
-        Ok(view(preparedForm, departureId, lrn))
+    actions.requireDataAndCheckCancellationStatus(departureId, lrn) { implicit request =>
+      val preparedForm = request.userAnswers.get(ConfirmCancellationPage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
+      Ok(view(preparedForm, departureId, lrn))
     }
 
-  def onSubmit(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(departureId).async {
-    implicit request =>
+  def onSubmit(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] =
+    actions.requireData(departureId).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
@@ -63,5 +62,6 @@ class ConfirmCancellationController @Inject() (
               updatedAnswers <- Future.fromTry(request.userAnswers.set(ConfirmCancellationPage, value))
             } yield Redirect(navigator.nextPage(ConfirmCancellationPage, updatedAnswers, departureId, lrn))
         )
-  }
+    }
+
 }

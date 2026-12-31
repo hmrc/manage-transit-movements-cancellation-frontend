@@ -74,4 +74,5 @@ class CannotSendCancellationRequestViewModelSpec extends SpecBase with ScalaChec
       }
     }
   }
+
 }

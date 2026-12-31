@@ -29,27 +29,26 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CannotSendCancellationRequestController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  referenceDataService: ReferenceDataService,
-  departureMessageService: DepartureMessageService,
-  view: CannotSendCancellationRequestView
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    referenceDataService: ReferenceDataService,
+    departureMessageService: DepartureMessageService,
+    view: CannotSendCancellationRequestView
 )(implicit executionContext: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] = actions
     .requireData(departureId)
-    .async {
-      implicit request =>
-        departureMessageService.getIE015(departureId).flatMap {
-          case Some(ie015) =>
-            referenceDataService.getCustomsOfficeByCode(ie015.customsOfficeOfDeparture.referenceNumber).map {
-              customsOffice =>
-                Ok(view(lrn, departureId, CannotSendCancellationRequestViewModel(customsOffice)))
-            }
-          case _ => Future.successful(Redirect(controllers.routes.ErrorController.technicalDifficulties()))
-        }
+    .async { implicit request =>
+      departureMessageService.getIE015(departureId).flatMap {
+        case Some(ie015) =>
+          referenceDataService.getCustomsOfficeByCode(ie015.customsOfficeOfDeparture.referenceNumber).map {
+            customsOffice => Ok(view(lrn, departureId, CannotSendCancellationRequestViewModel(customsOffice)))
+          }
+        case _ => Future.successful(Redirect(controllers.routes.ErrorController.technicalDifficulties()))
+      }
     }
+
 }

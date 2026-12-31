@@ -32,17 +32,17 @@ class CancellationReasonViewSpec extends CharacterCountViewBehaviours {
 
   override val prefix: String = "cancellationReason"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This declaration is LRN: $lrn")
+  behave.like(pageWithCaption(s"This declaration is LRN: $lrn"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCharacterCount(commentMaxLength)
+  behave.like(pageWithCharacterCount(commentMaxLength))
 
-  behave like pageWithHint(s"You can enter up to $commentMaxLength characters")
+  behave.like(pageWithHint(s"You can enter up to $commentMaxLength characters"))
 
-  behave like pageWithSubmitButton("Submit")
+  behave.like(pageWithSubmitButton("Submit"))
 }

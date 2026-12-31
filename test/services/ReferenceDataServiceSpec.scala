@@ -46,4 +46,5 @@ class ReferenceDataServiceSpec extends SpecBase {
       }
     }
   }
+
 }

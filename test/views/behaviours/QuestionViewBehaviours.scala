@@ -41,4 +41,5 @@ trait QuestionViewBehaviours[T] extends ViewBehaviours with ErrorSummaryViewBeha
       title mustEqual s"Error: ${messages(s"$prefix.title")} - Departure declarations - Manage your transit movements - GOV.UK"
     }
   }
+
 }

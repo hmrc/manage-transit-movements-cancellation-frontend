@@ -31,19 +31,19 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class CancellationSubmissionConfirmationController @Inject() (
-  override val messagesApi: MessagesApi,
-  identify: IdentifierAction,
-  sessionRepository: SessionRepository,
-  val controllerComponents: MessagesControllerComponents,
-  view: CancellationSubmissionConfirmationView,
-  messageService: DepartureMessageService
+    override val messagesApi: MessagesApi,
+    identify: IdentifierAction,
+    sessionRepository: SessionRepository,
+    val controllerComponents: MessagesControllerComponents,
+    view: CancellationSubmissionConfirmationView,
+    messageService: DepartureMessageService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
 
-  def onPageLoad(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] = identify.async {
-    implicit request =>
+  def onPageLoad(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] =
+    identify.async { implicit request =>
       (
         for {
           _ <- OptionT(messageService.getIE014(departureId))
@@ -53,5 +53,6 @@ class CancellationSubmissionConfirmationController @Inject() (
         logger.warn(s"No IE014 message found for departure ID $departureId")
         Redirect(controllers.routes.ErrorController.technicalDifficulties())
       }
-  }
+    }
+
 }

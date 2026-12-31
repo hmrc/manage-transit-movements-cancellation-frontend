@@ -28,9 +28,9 @@ import scala.xml.Node
 // rather than using scalaxb and storing the entire message in memory
 
 case class IE015(
-  transitOperation: TransitOperation,
-  customsOfficeOfDeparture: CustomsOfficeOfDeparture,
-  holderOfTheTransitProcedure: HolderOfTheTransitProcedure
+    transitOperation: TransitOperation,
+    customsOfficeOfDeparture: CustomsOfficeOfDeparture,
+    holderOfTheTransitProcedure: HolderOfTheTransitProcedure
 )
 
 object IE015 {
@@ -50,6 +50,7 @@ object IE015 {
       val lrn = (node \ "LRN").text
       new TransitOperation(lrn)
     }
+
   }
 
   case class CustomsOfficeOfDeparture(referenceNumber: String) {
@@ -58,6 +59,7 @@ object IE015 {
       CustomsOfficeOfDepartureType05(
         referenceNumber = referenceNumber
       )
+
   }
 
   object CustomsOfficeOfDeparture {
@@ -66,14 +68,15 @@ object IE015 {
       val referenceNumber = (node \ "referenceNumber").text
       new CustomsOfficeOfDeparture(referenceNumber)
     }
+
   }
 
   case class HolderOfTheTransitProcedure(
-    identificationNumber: Option[String],
-    tirHolderIdentificationNumber: Option[String],
-    name: Option[String],
-    address: Option[Address],
-    contactPerson: Option[ContactPerson]
+      identificationNumber: Option[String],
+      tirHolderIdentificationNumber: Option[String],
+      name: Option[String],
+      address: Option[Address],
+      contactPerson: Option[ContactPerson]
   ) {
 
     def toScalaxb: HolderOfTheTransitProcedureType23 =
@@ -84,6 +87,7 @@ object IE015 {
         Address = address.map(_.toScalaxb),
         ContactPerson = contactPerson.map(_.toScalaxb)
       )
+
   }
 
   object HolderOfTheTransitProcedure {
@@ -96,13 +100,14 @@ object IE015 {
       val contactPerson                 = Try(ContactPerson.reads((node \ "ContactPerson").head)).toOption
       new HolderOfTheTransitProcedure(identificationNumber, TIRHolderIdentificationNumber, name, address, contactPerson)
     }
+
   }
 
   case class Address(
-    streetAndNumber: String,
-    postcode: Option[String],
-    city: String,
-    country: String
+      streetAndNumber: String,
+      postcode: Option[String],
+      city: String,
+      country: String
   ) {
 
     def toScalaxb: AddressType14 =
@@ -112,6 +117,7 @@ object IE015 {
         city = city,
         country = country
       )
+
   }
 
   object Address {
@@ -123,12 +129,13 @@ object IE015 {
       val country         = (node \ "country").text
       new Address(streetAndNumber, postcode, city, country)
     }
+
   }
 
   case class ContactPerson(
-    name: String,
-    phoneNumber: String,
-    eMailAddress: Option[String]
+      name: String,
+      phoneNumber: String,
+      eMailAddress: Option[String]
   ) {
 
     def toScalaxb: ContactPersonType03 =
@@ -137,6 +144,7 @@ object IE015 {
         phoneNumber = phoneNumber,
         eMailAddress = eMailAddress
       )
+
   }
 
   object ContactPerson {
@@ -147,5 +155,7 @@ object IE015 {
       val eMailAddress = (node \ "eMailAddress").headOption.map(_.text)
       new ContactPerson(name, phoneNumber, eMailAddress)
     }
+
   }
+
 }

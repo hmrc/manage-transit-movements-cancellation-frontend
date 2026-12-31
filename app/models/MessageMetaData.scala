@@ -17,7 +17,7 @@
 package models
 
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 
 import java.time.LocalDateTime
 
@@ -28,10 +28,11 @@ object MessageMetaData {
   implicit val ordering: Ordering[MessageMetaData] =
     Ordering.by[MessageMetaData, LocalDateTime](_.received).reverse
 
-  implicit lazy val reads: Reads[MessageMetaData] = (
-    (__ \ "id").read[String] and
-      (__ \ "type").read[MessageType] and
-      (__ \ "received").read[LocalDateTime] and
-      (__ \ "status").read[MessageStatus]
-  )(MessageMetaData.apply)
+  implicit lazy val reads: Reads[MessageMetaData] =
+    (__ \ "id")
+      .read[String]
+      .and((__ \ "type").read[MessageType])
+      .and((__ \ "received").read[LocalDateTime])
+      .and((__ \ "status").read[MessageStatus])(MessageMetaData.apply)
+
 }

@@ -29,7 +29,7 @@ class FrontendAppConfig @Inject() (configuration: Configuration, service: Servic
   val showUserResearchBanner: Boolean = configuration.get[Boolean]("banners.showUserResearch")
   val contactHost: String             = configuration.get[String]("contact-frontend.host")
 
-  val signOutUrl: String            = configuration.get[String]("urls.logoutContinue") + configuration.get[String]("urls.feedback")
+  val signOutUrl: String = configuration.get[String]("urls.logoutContinue") + configuration.get[String]("urls.feedback")
   lazy val feedbackUrl: String      = configuration.get[String]("urls.feedback")
   lazy val nctsHelpdeskUrl: String  = configuration.get[String]("urls.nctsHelpdesk")
   lazy val nctsEnquiriesUrl: String = configuration.get[String]("urls.nctsEnquiries")
@@ -45,11 +45,12 @@ class FrontendAppConfig @Inject() (configuration: Configuration, service: Servic
 
   lazy val eccEnrolmentSplashPage: String = configuration.get[String]("urls.eccEnrolmentSplashPage")
 
-  lazy val manageTransitMovementsUrl: String               = configuration.get[String]("urls.manageTransitMovementsFrontend")
+  lazy val manageTransitMovementsUrl: String = configuration.get[String]("urls.manageTransitMovementsFrontend")
   lazy val manageTransitMovementsViewDeparturesUrl: String = s"$manageTransitMovementsUrl/view-departure-declarations"
   lazy val serviceUrl: String                              = s"$manageTransitMovementsUrl/what-do-you-want-to-do"
 
-  lazy val commonTransitConventionTradersUrl: String = configuration.get[Service]("microservice.services.common-transit-convention-traders").fullServiceUrl
+  lazy val commonTransitConventionTradersUrl: String =
+    configuration.get[Service]("microservice.services.common-transit-convention-traders").fullServiceUrl
 
   lazy val timeoutSeconds: Int   = configuration.get[Int]("session.timeoutSeconds")
   lazy val countdownSeconds: Int = configuration.get[Int]("session.countdownSeconds")
@@ -58,7 +59,8 @@ class FrontendAppConfig @Inject() (configuration: Configuration, service: Servic
 
   lazy val replaceIndexes: Boolean = configuration.get[Boolean]("feature-flags.replace-indexes")
 
-  lazy val referenceDataUrl: String = configuration.get[Service]("microservice.services.customs-reference-data").fullServiceUrl
+  lazy val referenceDataUrl: String =
+    configuration.get[Service]("microservice.services.customs-reference-data").fullServiceUrl
 
   val encryptionKey: String      = configuration.get[String]("encryption.key")
   val encryptionEnabled: Boolean = configuration.get[Boolean]("encryption.enabled")
@@ -84,4 +86,5 @@ class FrontendAppConfig @Inject() (configuration: Configuration, service: Servic
 
     s"mailto:$feedbackEmail?subject=$subject&body=$body"
   }
+
 }

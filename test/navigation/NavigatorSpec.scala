@@ -35,34 +35,30 @@ class NavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generato
 
       case object UnknownPage extends Page
 
-      forAll(arbitrary[UserAnswers]) {
-        answers =>
-          navigator
-            .nextPage(UnknownPage, answers, departureId, lrn)
-            .mustEqual(routes.ConfirmCancellationController.onPageLoad(departureId, lrn))
+      forAll(arbitrary[UserAnswers]) { answers =>
+        navigator
+          .nextPage(UnknownPage, answers, departureId, lrn)
+          .mustEqual(routes.ConfirmCancellationController.onPageLoad(departureId, lrn))
       }
     }
 
-    "Must go from ConfirmCancellationPage to CancellationReason page when user selects yes" in {
-      forAll(arbitrary[UserAnswers]) {
-        answers =>
-          val updatedAnswers = answers
-            .setValue(ConfirmCancellationPage, true)
-          navigator
-            .nextPage(ConfirmCancellationPage, updatedAnswers, departureId, lrn)
-            .mustEqual(routes.CancellationReasonController.onPageLoad(departureId, lrn))
+    "Must go from ConfirmCancellationPage to CancellationReason page when user selects yes" in
+      forAll(arbitrary[UserAnswers]) { answers =>
+        val updatedAnswers = answers
+          .setValue(ConfirmCancellationPage, true)
+        navigator
+          .nextPage(ConfirmCancellationPage, updatedAnswers, departureId, lrn)
+          .mustEqual(routes.CancellationReasonController.onPageLoad(departureId, lrn))
       }
-    }
 
-    "Must go from ConfirmCancellationPage to Declaration view when user selects no" in {
-      forAll(arbitrary[UserAnswers]) {
-        answers =>
-          val updatedAnswers = answers
-            .setValue(ConfirmCancellationPage, false)
-          navigator
-            .nextPage(ConfirmCancellationPage, updatedAnswers, departureId, lrn)
-            .mustEqual(Call(GET, "http://localhost:9485/manage-transit-movements/view-departure-declarations"))
+    "Must go from ConfirmCancellationPage to Declaration view when user selects no" in
+      forAll(arbitrary[UserAnswers]) { answers =>
+        val updatedAnswers = answers
+          .setValue(ConfirmCancellationPage, false)
+        navigator
+          .nextPage(ConfirmCancellationPage, updatedAnswers, departureId, lrn)
+          .mustEqual(Call(GET, "http://localhost:9485/manage-transit-movements/view-departure-declarations"))
       }
-    }
   }
+
 }

@@ -28,7 +28,7 @@ import org.scalatestplus.mockito.MockitoSugar
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.Application
 import play.api.i18n.{Messages, MessagesApi}
-import play.api.inject.{bind, Injector}
+import play.api.inject.{Injector, bind}
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.mvc.Results.Redirect
 import play.api.mvc.{ActionFilter, ActionTransformer, Result}
@@ -82,8 +82,11 @@ trait MockApplicationBuilder extends GuiceOneAppPerSuite with BeforeAndAfterEach
     when(mockDataRetrievalActionProvider.apply(any())).thenReturn(fakeDataRetrievalAction)
   }
 
-  def cancellationStatusSubmittable(departureId: String, lrn: LocalReferenceNumber): Unit    = checkCancellationStatus(isSubmittable = true, departureId, lrn)
-  def cancellationStatusNotSubmittable(departureId: String, lrn: LocalReferenceNumber): Unit = checkCancellationStatus(isSubmittable = false, departureId, lrn)
+  def cancellationStatusSubmittable(departureId: String, lrn: LocalReferenceNumber): Unit =
+    checkCancellationStatus(isSubmittable = true, departureId, lrn)
+
+  def cancellationStatusNotSubmittable(departureId: String, lrn: LocalReferenceNumber): Unit =
+    checkCancellationStatus(isSubmittable = false, departureId, lrn)
 
   private def checkCancellationStatus(isSubmittable: Boolean, departureId: String, lrn: LocalReferenceNumber): Unit = {
     val fakeCheckCancellationStatus = new ActionFilter[IdentifierRequest] {
@@ -91,7 +94,9 @@ trait MockApplicationBuilder extends GuiceOneAppPerSuite with BeforeAndAfterEach
         if (isSubmittable) {
           Future.successful(None)
         } else {
-          Future.successful(Option(Redirect(controllers.routes.CannotSendCancellationRequestController.onPageLoad(departureId, lrn))))
+          Future.successful(
+            Option(Redirect(controllers.routes.CannotSendCancellationRequestController.onPageLoad(departureId, lrn)))
+          )
         }
 
       override protected def executionContext: ExecutionContext = scala.concurrent.ExecutionContext.global

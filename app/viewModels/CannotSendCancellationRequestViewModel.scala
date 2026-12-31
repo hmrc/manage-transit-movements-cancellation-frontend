@@ -37,4 +37,5 @@ object CannotSendCancellationRequestViewModel {
 
     new CannotSendCancellationRequestViewModel(message)
   }
+
 }

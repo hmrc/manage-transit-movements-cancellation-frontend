@@ -27,9 +27,15 @@ class UnauthorisedGroupAccessViewSpec extends ViewBehaviours {
 
   override val prefix: String = "unauthorisedWithGroupAccess"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "If you already have access, you must contact your group administrator to update your access rights.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "If you already have access, you must contact your group administrator to update your access rights."
+    )
+  )
+
 }

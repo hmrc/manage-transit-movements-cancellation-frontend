@@ -23,18 +23,22 @@ import play.api.mvc.{ActionBuilder, AnyContent}
 import javax.inject.Inject
 
 class Actions @Inject() (
-  identifierAction: IdentifierAction,
-  dataRetrievalActionProvider: DataRetrievalActionProvider,
-  dataRequiredAction: DataRequiredAction,
-  checkCancellationStatusProvider: CheckCancellationStatusProvider
+    identifierAction: IdentifierAction,
+    dataRetrievalActionProvider: DataRetrievalActionProvider,
+    dataRequiredAction: DataRequiredAction,
+    checkCancellationStatusProvider: CheckCancellationStatusProvider
 ) {
 
   def getData(departureId: String): ActionBuilder[OptionalDataRequest, AnyContent] =
-    identifierAction andThen dataRetrievalActionProvider(departureId)
+    identifierAction.andThen(dataRetrievalActionProvider(departureId))
 
   def requireData(departureId: String): ActionBuilder[DataRequest, AnyContent] =
-    getData(departureId) andThen dataRequiredAction
+    getData(departureId).andThen(dataRequiredAction)
 
-  def requireDataAndCheckCancellationStatus(departureId: String, lrn: LocalReferenceNumber): ActionBuilder[DataRequest, AnyContent] =
-    identifierAction andThen checkCancellationStatusProvider(departureId, lrn) andThen requireData(departureId)
+  def requireDataAndCheckCancellationStatus(
+      departureId: String,
+      lrn: LocalReferenceNumber
+  ): ActionBuilder[DataRequest, AnyContent] =
+    identifierAction.andThen(checkCancellationStatusProvider(departureId, lrn)).andThen(requireData(departureId))
+
 }

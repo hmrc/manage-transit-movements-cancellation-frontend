@@ -16,19 +16,19 @@
 
 package models
 
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 
 sealed trait MessageType
 
 object MessageType {
 
   case object DeclarationInvalidationRequest extends MessageType
-  case object DepartureNotification extends MessageType
-  case object AllocatedMRN extends MessageType
-  case object GuaranteeRejected extends MessageType
-  case object GoodsUnderControl extends MessageType
-  case object DeclarationSent extends MessageType
-  case object AmendmentAcceptance extends MessageType
+  case object DepartureNotification          extends MessageType
+  case object AllocatedMRN                   extends MessageType
+  case object GuaranteeRejected              extends MessageType
+  case object GoodsUnderControl              extends MessageType
+  case object DeclarationSent                extends MessageType
+  case object AmendmentAcceptance            extends MessageType
 
   case object InvalidationDecision extends MessageType
   case class Other(status: String) extends MessageType
@@ -43,4 +43,5 @@ object MessageType {
       case "IE009"                     => InvalidationDecision
       case x                           => Other(x)
     }
+
 }

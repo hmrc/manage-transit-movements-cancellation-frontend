@@ -28,4 +28,5 @@ class ConfirmCancellationPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](ConfirmCancellationPage)
   }
+
 }

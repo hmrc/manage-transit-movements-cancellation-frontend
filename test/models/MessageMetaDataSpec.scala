@@ -26,23 +26,24 @@ class MessageMetaDataSpec extends SpecBase {
 
   "reads" - {
     "must deserialise" in {
-      val json: JsValue = Json.parse("""
-          |{
-          |  "_links": {
-          |    "self": {
-          |      "href": "/customs/transits/movements/departures/6365135ba5e821ee/messages/634982098f02f00b"
-          |    },
-          |    "departure": {
-          |      "href": "/customs/transits/movements/departures/6365135ba5e821ee"
-          |    }
-          |  },
-          |  "id": "634982098f02f00b",
-          |  "departureId": "6365135ba5e821ee",
-          |  "received": "2022-11-11T15:32:51.459Z",
-          |  "type": "IE015",
-          |  "status": "Success"
-          |}
-          |""".stripMargin)
+      val json: JsValue =
+        Json.parse("""
+                     |{
+                     |  "_links": {
+                     |    "self": {
+                     |      "href": "/customs/transits/movements/departures/6365135ba5e821ee/messages/634982098f02f00b"
+                     |    },
+                     |    "departure": {
+                     |      "href": "/customs/transits/movements/departures/6365135ba5e821ee"
+                     |    }
+                     |  },
+                     |  "id": "634982098f02f00b",
+                     |  "departureId": "6365135ba5e821ee",
+                     |  "received": "2022-11-11T15:32:51.459Z",
+                     |  "type": "IE015",
+                     |  "status": "Success"
+                     |}
+                     |""".stripMargin)
 
       val result = json.as[MessageMetaData]
 
@@ -54,4 +55,5 @@ class MessageMetaDataSpec extends SpecBase {
       )
     }
   }
+
 }

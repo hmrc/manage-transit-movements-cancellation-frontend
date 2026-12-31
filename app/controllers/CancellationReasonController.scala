@@ -36,15 +36,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CancellationReasonController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  formProvider: CancellationReasonFormProvider,
-  departureMessageService: DepartureMessageService,
-  val controllerComponents: MessagesControllerComponents,
-  view: CancellationReasonView,
-  auditService: AuditService,
-  submissionService: SubmissionService,
-  metricsService: MetricsService
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    formProvider: CancellationReasonFormProvider,
+    departureMessageService: DepartureMessageService,
+    val controllerComponents: MessagesControllerComponents,
+    view: CancellationReasonView,
+    auditService: AuditService,
+    submissionService: SubmissionService,
+    metricsService: MetricsService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
@@ -52,13 +52,13 @@ class CancellationReasonController @Inject() (
 
   private val form = formProvider()
 
-  def onPageLoad(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireDataAndCheckCancellationStatus(departureId, lrn) {
-    implicit request =>
+  def onPageLoad(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] =
+    actions.requireDataAndCheckCancellationStatus(departureId, lrn) { implicit request =>
       Ok(view(form, departureId, lrn, commentMaxLength))
-  }
+    }
 
-  def onSubmit(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireDataAndCheckCancellationStatus(departureId, lrn).async {
-    implicit request =>
+  def onSubmit(departureId: String, lrn: LocalReferenceNumber): Action[AnyContent] =
+    actions.requireDataAndCheckCancellationStatus(departureId, lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
@@ -66,18 +66,22 @@ class CancellationReasonController @Inject() (
           value =>
             (
               for {
-                userAnswers <- OptionT.fromOption[Future](request.userAnswers.set(CancellationReasonPage, value).toOption)
-                ie015       <- OptionT(departureMessageService.getIE015(departureId))
-                ie028       <- OptionT.liftF(departureMessageService.getIE028(departureId))
+                userAnswers <- OptionT
+                  .fromOption[Future](request.userAnswers.set(CancellationReasonPage, value).toOption)
+                ie015 <- OptionT(departureMessageService.getIE015(departureId))
+                ie028 <- OptionT.liftF(departureMessageService.getIE028(departureId))
                 mrn = ie028.map(_.transitOperation.mrn)
-                response <- OptionT.liftF(submissionService.submit(userAnswers.eoriNumber, ie015, mrn, value, DepartureId(departureId)))
+                response <- OptionT
+                  .liftF(submissionService.submit(userAnswers.eoriNumber, ie015, mrn, value, DepartureId(departureId)))
               } yield {
                 val auditType = DeclarationInvalidationRequest
                 metricsService.increment(auditType.name, response)
                 response.status match {
                   case x if is2xx(x) =>
                     auditService.audit(auditType, userAnswers)
-                    Redirect(controllers.routes.CancellationSubmissionConfirmationController.onPageLoad(departureId, lrn))
+                    Redirect(
+                      controllers.routes.CancellationSubmissionConfirmationController.onPageLoad(departureId, lrn)
+                    )
                   case x =>
                     logger.error(s"Error submitting IE014: $x")
                     Redirect(routes.ErrorController.technicalDifficulties())
@@ -87,5 +91,6 @@ class CancellationReasonController @Inject() (
               Redirect(controllers.routes.ErrorController.technicalDifficulties())
             )
         )
-  }
+    }
+
 }

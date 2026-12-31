@@ -41,10 +41,9 @@ class DataRetrievalActionSpec extends SpecBase with Generators {
     actionProvider(departureId)
       .invokeBlock(
         IdentifierRequest(FakeRequest(GET, "/").asInstanceOf[Request[AnyContent]], EoriNumber("")),
-        {
-          (request: OptionalDataRequest[AnyContent]) =>
-            f(request)
-            Future.successful(Results.Ok)
+        { (request: OptionalDataRequest[AnyContent]) =>
+          f(request)
+          Future.successful(Results.Ok)
         }
       )
       .futureValue
@@ -56,7 +55,7 @@ class DataRetrievalActionSpec extends SpecBase with Generators {
 
       "where there are no existing answers for this LRN" in {
 
-        when(mockSessionRepository.get(any())) `thenReturn` Future.successful(None)
+        when(mockSessionRepository.get(any())).`thenReturn`(Future.successful(None))
 
         harness(departureId, request => request.userAnswers must not be defined)
       }
@@ -66,10 +65,11 @@ class DataRetrievalActionSpec extends SpecBase with Generators {
 
       "when there are existing answers for this LRN" in {
 
-        when(mockSessionRepository.get(any())) `thenReturn` Future.successful(Some(emptyUserAnswers))
+        when(mockSessionRepository.get(any())).`thenReturn`(Future.successful(Some(emptyUserAnswers)))
 
         harness(departureId, request => request.userAnswers mustBe defined)
       }
     }
   }
+
 }

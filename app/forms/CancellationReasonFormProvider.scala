@@ -30,4 +30,5 @@ class CancellationReasonFormProvider @Inject() extends Mappings {
         .verifying(maxLength(commentMaxLength, "cancellationReason.error.length"))
         .verifying(regexp(stringFieldRegexComma, "cancellationReason.error.invalidCharacters"))
     )
+
 }

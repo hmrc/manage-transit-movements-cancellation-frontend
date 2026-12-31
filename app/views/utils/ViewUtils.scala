@@ -36,20 +36,25 @@ object ViewUtils {
       }
 
     def withLegend(legend: String, legendIsVisible: Boolean = true): Radios = {
-      val legendClass = if (legendIsVisible) "govuk-fieldset__legend--m" else "govuk-visually-hidden govuk-!-display-inline"
+      val legendClass =
+        if (legendIsVisible) "govuk-fieldset__legend--m" else "govuk-visually-hidden govuk-!-display-inline"
       radios.copy(
-        fieldset = Some(Fieldset(legend = Some(Legend(content = Text(legend), classes = legendClass, isPageHeading = false))))
+        fieldset =
+          Some(Fieldset(legend = Some(Legend(content = Text(legend), classes = legendClass, isPageHeading = false))))
       )
     }
+
   }
 
-  implicit class InputCharacterCountImplicits(characterCount: CharacterCount)(implicit messages: Messages) extends RichCharacterCountSupport {
+  implicit class InputCharacterCountImplicits(characterCount: CharacterCount)(implicit messages: Messages)
+      extends RichCharacterCountSupport {
 
     def withHeadingAndCaption(heading: String, caption: Option[String]): CharacterCount =
       caption match {
         case Some(value) => characterCount.withHeadingAndSectionCaption(Text(heading), Text(value))
         case None        => characterCount.withHeading(Text(heading))
       }
+
   }
 
 }

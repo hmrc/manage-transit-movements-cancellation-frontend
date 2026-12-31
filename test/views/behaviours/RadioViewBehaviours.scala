@@ -26,7 +26,11 @@ trait RadioViewBehaviours[T] extends QuestionViewBehaviours[T] {
   def values: Seq[T]
 
   // scalastyle:off method.length
-  def pageWithRadioItems(legendIsHeading: Boolean = true, hintTextPrefix: Option[String] = None, args: Seq[String] = Nil): Unit =
+  def pageWithRadioItems(
+      legendIsHeading: Boolean = true,
+      hintTextPrefix: Option[String] = None,
+      args: Seq[String] = Nil
+  ): Unit =
     "page with a radio question" - {
       "when rendered" - {
 
@@ -40,35 +44,29 @@ trait RadioViewBehaviours[T] extends QuestionViewBehaviours[T] {
             assert(!legends.first().hasClass("govuk-visually-hidden"))
           }
 
-          hintTextPrefix.map {
-            prefix =>
-              val hint = getElementByClass(doc, "govuk-hint")
-              assertElementIncludesText(hint, messages(s"$prefix.hint"))
+          hintTextPrefix.map { prefix =>
+            val hint = getElementByClass(doc, "govuk-hint")
+            assertElementIncludesText(hint, messages(s"$prefix.hint"))
           }
         }
 
-        radioItems(fieldId) foreach {
-          radioItem =>
-            s"must contain an input for the value ${radioItem.value.get}" in {
-              assertRenderedById(doc, radioItem.id.get)
-            }
+        radioItems(fieldId).foreach { radioItem =>
+          s"must contain an input for the value ${radioItem.value.get}" in
+            assertRenderedById(doc, radioItem.id.get)
 
-            s"must not have ${radioItem.value.get} checked when rendered with no form" in {
-              assert(!doc.getElementById(radioItem.id.get).hasAttr("checked"))
-            }
+          s"must not have ${radioItem.value.get} checked when rendered with no form" in
+            assert(!doc.getElementById(radioItem.id.get).hasAttr("checked"))
         }
 
-        behave like pageWithoutErrorSummary()
+        behave.like(pageWithoutErrorSummary())
       }
 
-      values foreach {
-        value =>
-          s"when rendered with a value of $value" - {
-            behave like answeredRadioPage(value)
-          }
+      values.foreach { value =>
+        s"when rendered with a value of $value" -
+          behave.like(answeredRadioPage(value))
       }
 
-      behave like pageWithErrorSummary()
+      behave.like(pageWithErrorSummary())
     }
   // scalastyle:on method.length
 
@@ -77,19 +75,17 @@ trait RadioViewBehaviours[T] extends QuestionViewBehaviours[T] {
     val filledForm = form.fill(answer)
     val doc        = parseView(applyView(filledForm))
 
-    radioItems(fieldId, Some(answer)) foreach {
-      radioItem =>
-        if (radioItem.value.get == answer.toString) {
-          s"must have ${radioItem.value.get} checked" in {
-            assert(doc.getElementById(radioItem.id.get).hasAttr("checked"))
-          }
-        } else {
-          s"must have ${radioItem.value.get} unchecked" in {
-            assert(!doc.getElementById(radioItem.id.get).hasAttr("checked"))
-          }
-        }
+    radioItems(fieldId, Some(answer)).foreach { radioItem =>
+      if (radioItem.value.get == answer.toString) {
+        s"must have ${radioItem.value.get} checked" in
+          assert(doc.getElementById(radioItem.id.get).hasAttr("checked"))
+      } else {
+        s"must have ${radioItem.value.get} unchecked" in
+          assert(!doc.getElementById(radioItem.id.get).hasAttr("checked"))
+      }
     }
 
-    behave like pageWithoutErrorSummary()
+    behave.like(pageWithoutErrorSummary())
   }
+
 }

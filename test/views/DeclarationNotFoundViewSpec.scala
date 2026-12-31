@@ -30,26 +30,33 @@ class DeclarationNotFoundViewSpec extends ViewBehaviours {
 
   override val prefix: String = "canNotCancel"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithPartialContent(
-    "p",
-    "There is no departure declaration with these details. If you still need to cancel this departure declaration, you must "
+  behave.like(
+    pageWithPartialContent(
+      "p",
+      "There is no departure declaration with these details. If you still need to cancel this departure declaration, you must "
+    )
   )
 
-  behave like pageWithLink(
-    "contact",
-    "contact the New Computerised Transit System (NCTS) Helpdesk (opens in a new tab)",
-    contactUrl
+  behave.like(
+    pageWithLink(
+      "contact",
+      "contact the New Computerised Transit System (NCTS) Helpdesk (opens in a new tab)",
+      contactUrl
+    )
   )
 
-  behave like pageWithLink(
-    "manage-transit-movements",
-    "Back to departure declarations",
-    departuresUrl
+  behave.like(
+    pageWithLink(
+      "manage-transit-movements",
+      "Back to departure declarations",
+      departuresUrl
+    )
   )
+
 }

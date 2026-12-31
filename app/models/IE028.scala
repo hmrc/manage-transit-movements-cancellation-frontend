@@ -26,7 +26,7 @@ import scala.xml.Node
 // rather than using scalaxb and storing the entire message in memory
 
 case class IE028(
-  transitOperation: TransitOperation
+    transitOperation: TransitOperation
 )
 
 object IE028 {
@@ -44,5 +44,7 @@ object IE028 {
       val mrn = (node \ "MRN").text
       new TransitOperation(mrn)
     }
+
   }
+
 }

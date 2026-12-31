@@ -35,7 +35,8 @@ class UserAnswersSpec extends SpecBase {
 
       "must return data when defined" in {
 
-        val userAnswers = UserAnswers(departureId, eoriNumber, lrn, JsObject(Map("foo" -> JsString("bar"))), Instant.now())
+        val userAnswers =
+          UserAnswers(departureId, eoriNumber, lrn, JsObject(Map("foo" -> JsString("bar"))), Instant.now())
 
         userAnswers.get(TestPage).value mustEqual "bar"
       }
@@ -66,7 +67,8 @@ class UserAnswersSpec extends SpecBase {
 
       "must remove data" in {
 
-        val userAnswers = UserAnswers(departureId, eoriNumber, lrn, JsObject(Map("foo" -> JsString("bar"))), Instant.now())
+        val userAnswers =
+          UserAnswers(departureId, eoriNumber, lrn, JsObject(Map("foo" -> JsString("bar"))), Instant.now())
 
         val expectedUserAnswers = userAnswers.copy(data = Json.obj())
 
@@ -96,18 +98,18 @@ class UserAnswersSpec extends SpecBase {
           implicit val format: Format[UserAnswers] = UserAnswers.format(sensitiveFormats)
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$departureId",
-               |  "eoriNumber" : "${eoriNumber.value}",
-               |  "lrn" : "$lrn",
-               |  "data" : "T+FWrvLPJMKyRZ1aoW8rdZmETyL89CdpWxaog0joG6B/hxCF",
-               |  "lastUpdated" : {
-               |    "$$date" : {
-               |      "$$numberLong" : "1662546803472"
-               |    }
-               |  }
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$departureId",
+                                            |  "eoriNumber" : "${eoriNumber.value}",
+                                            |  "lrn" : "$lrn",
+                                            |  "data" : "T+FWrvLPJMKyRZ1aoW8rdZmETyL89CdpWxaog0joG6B/hxCF",
+                                            |  "lastUpdated" : {
+                                            |    "$$date" : {
+                                            |      "$$numberLong" : "1662546803472"
+                                            |    }
+                                            |  }
+                                            |}
+                                            |""".stripMargin)
 
           "read correctly" in {
             val result = json.as[UserAnswers]
@@ -131,18 +133,18 @@ class UserAnswersSpec extends SpecBase {
           implicit val format: Format[UserAnswers] = UserAnswers.format(sensitiveFormats)
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$departureId",
-               |  "eoriNumber" : "${eoriNumber.value}",
-               |  "lrn" : "$lrn",
-               |  "data" : {},
-               |  "lastUpdated" : {
-               |    "$$date" : {
-               |      "$$numberLong" : "1662546803472"
-               |    }
-               |  }
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$departureId",
+                                            |  "eoriNumber" : "${eoriNumber.value}",
+                                            |  "lrn" : "$lrn",
+                                            |  "data" : {},
+                                            |  "lastUpdated" : {
+                                            |    "$$date" : {
+                                            |      "$$numberLong" : "1662546803472"
+                                            |    }
+                                            |  }
+                                            |}
+                                            |""".stripMargin)
 
           "must read correctly" in {
             val result = json.as[UserAnswers]
@@ -170,23 +172,24 @@ class UserAnswersSpec extends SpecBase {
         val result = Json.toJson(userAnswers)(UserAnswers.auditWrites)
 
         val json: JsValue = Json.parse(s"""
-             |{
-             |  "_id" : "$departureId",
-             |  "eoriNumber" : "${eoriNumber.value}",
-             |  "lrn" : "$lrn",
-             |  "data" : {
-             |    "foo" : "bar"
-             |  },
-             |  "lastUpdated" : {
-             |    "$$date" : {
-             |      "$$numberLong" : "1662546803472"
-             |    }
-             |  }
-             |}
-             |""".stripMargin)
+                                          |{
+                                          |  "_id" : "$departureId",
+                                          |  "eoriNumber" : "${eoriNumber.value}",
+                                          |  "lrn" : "$lrn",
+                                          |  "data" : {
+                                          |    "foo" : "bar"
+                                          |  },
+                                          |  "lastUpdated" : {
+                                          |    "$$date" : {
+                                          |      "$$numberLong" : "1662546803472"
+                                          |    }
+                                          |  }
+                                          |}
+                                          |""".stripMargin)
 
         result mustEqual json
       }
     }
   }
+
 }

@@ -28,4 +28,5 @@ class CancellationReasonPageSpec extends PageBehaviours {
 
     beRemovable[String](CancellationReasonPage)
   }
+
 }

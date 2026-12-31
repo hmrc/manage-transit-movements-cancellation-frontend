@@ -26,13 +26,16 @@ class FakeDataRetrievalActionProvider(dataToReturn: Option[UserAnswers]) extends
 
   def apply(departureId: String): ActionTransformer[IdentifierRequest, OptionalDataRequest] =
     new FakeDataRetrievalAction(dataToReturn)
+
 }
 
-class FakeDataRetrievalAction(dataToReturn: Option[UserAnswers]) extends ActionTransformer[IdentifierRequest, OptionalDataRequest] {
+class FakeDataRetrievalAction(dataToReturn: Option[UserAnswers])
+    extends ActionTransformer[IdentifierRequest, OptionalDataRequest] {
 
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalDataRequest[A]] =
     Future(OptionalDataRequest(request.request, request.eoriNumber, dataToReturn))
 
-  implicit override protected val executionContext: ExecutionContext =
+  override protected implicit val executionContext: ExecutionContext =
     scala.concurrent.ExecutionContext.Implicits.global
+
 }

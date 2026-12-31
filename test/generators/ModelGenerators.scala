@@ -80,4 +80,5 @@ trait ModelGenerators extends UserAnswersEntryGenerators {
       )
     }
   }
+
 }

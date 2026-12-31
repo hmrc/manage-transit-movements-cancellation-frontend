@@ -43,24 +43,28 @@ class CancellationDecisionUpdateViewSpec extends SummaryListViewBehaviours with 
     .sample
     .value
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSummaryLists()
+  behave.like(pageWithSummaryLists())
 
   "when cancellation rejected" - {
-    val view = injector.instanceOf[CancellationDecisionUpdateView].apply(prefix, rows, rejected = true)(fakeRequest, messages)
-    val doc  = parseView(view)
+    val view =
+      injector.instanceOf[CancellationDecisionUpdateView].apply(prefix, rows, rejected = true)(fakeRequest, messages)
+    val doc = parseView(view)
 
-    behave like pageWithPartialContent(doc, "p", "You must")
-    behave like pageWithLink(
-      doc,
-      "contact",
-      "contact the New Computerised Transit System helpdesk to get this fixed (opens in a new tab)",
-      frontendAppConfig.nctsEnquiriesUrl
+    behave.like(pageWithPartialContent(doc, "p", "You must"))
+    behave.like(
+      pageWithLink(
+        doc,
+        "contact",
+        "contact the New Computerised Transit System helpdesk to get this fixed (opens in a new tab)",
+        frontendAppConfig.nctsEnquiriesUrl
+      )
     )
   }
+
 }
